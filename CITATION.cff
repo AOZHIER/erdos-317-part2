@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "LCM-Plateau Sparsity and Quadratic-Reciprocity Obstructions for Erdos-Graham Problem #317 (Part 2)"
+message: "If you use this preprint, verification scripts, or Lean 4 formalization, please cite it as below."
+type: software
+authors:
+  - family-names: Yuan
+    given-names: Ao
+  - family-names: Gao
+    given-names: Qikai
+date-released: "2026-12-19"
+version: "0.1.0-preprint"
+license: MIT
+keywords:
+  - erdos-problems
+  - erdos-317
+  - signed-harmonic-sums
+  - quadratic-reciprocity
+  - lean4
+  - number-theory

@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\title{LCM-Plateau Sparsity and Quadratic-Reciprocity Obstructions for Erd\H{o}s--Graham Problem \#317 (Part 2)}
+\author{Ao Yuan \and Qikai Gao}
+\date{December 19, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $L_n = \operatorname{lcm}(1,2,\dots,n)$. Erd\H{o}s and Graham asked whether for all sufficiently large $n$, every nonzero signed reciprocal sum $\sum_{k=1}^n \delta_k/k$ with $\delta_k \in \{-1,0,1\}$ satisfies $|\sum_{k=1}^n \delta_k/k| > 1/L_n$. We prove unconditionally that any two sufficiently large exceptions lying on distinct LCM plateaus $L_{n_1} \neq L_{n_2}$ must satisfy $n_2 > (6/5 - o(1)) n_1$; consequently all exceptions $n \le X$ belong to at most $5.49 \log X + O(1)$ distinct LCM plateaus. We also establish pointwise and global Gauss quadratic-reciprocity obstructions on primes $p \in (n/2,n]$ with $p \equiv 1 \pmod 4$, extend them to the second layer $p \in (n/3,n/2]$ with $p \equiv 1 \pmod{24}$, verify all exceptions for $n \le 14$ and QR elimination for $89 \le n \le 2000$, and provide Lean~4 machine-checked proofs of the algebraic and reciprocity core.
+\end{abstract}
+
+\section{Introduction}
+Let $L_n := \operatorname{lcm}(1,2,\dots,n)$. A well-known open question of Erd\H{o}s and Graham (Problem~\#317, Part~2 in \texttt{erdosproblems.com/317}) asks whether for all sufficiently large $n$, every nonzero sum with $\delta_1,\dots,\delta_n \in \{-1,0,1\}$ satisfies
+\begin{equation}\label{eq:317}
+\left|\sum_{k=1}^{n} \frac{\delta_k}{k}\right| > \frac{1}{L_n}.
+\end{equation}
+Call $n \ge 1$ an \emph{exception} if equality holds in~\eqref{eq:317}, equivalently if
+\begin{equation}\label{eq:int}
+\sum_{k=1}^{n} \delta_k \frac{L_n}{k} = \pm 1 \qquad (\delta_k \in \{-1,0,1\}).
+\end{equation}
+For small $n$, exceptions occur at $n \in \{1,2,3,4\}$ (e.g., $\frac{1}{3} - \frac{1}{4} = \frac{1}{12} = \frac{1}{L_4}$). Our aim is to establish elementary, unconditional sparsity and quadratic-reciprocity obstructions to~\eqref{eq:int}, together with an explicit structural link to Erd\H{o}s--Graham Problem~\#288.
+
+\begin{lemma}[Top-band congruence]\label{lem:top}
+If $n \ge 2$ is an exception, then for every prime $p \in (n/2, n]$, one has $\delta_p \in \{-1,1\}$ and
+\begin{equation}\label{eq:sq}
+\left(\frac{L_n}{p}\right)^2 \equiv 1 \pmod p.
+\end{equation}
+\end{lemma}
+
+\begin{theorem}[LCM-plateau spacing and logarithmic sparsity]\label{thm:spacing}
+Fix $\varepsilon \in (0,1/5)$. For all sufficiently large $n_1 < n_2$ with $L_{n_1} \neq L_{n_2}$ and $n_2 \le (6/5 - \varepsilon) n_1$, at least one of $n_1, n_2$ satisfies~\eqref{eq:317}. Consequently, the set of exceptions $n \le X$ is contained in at most
+\[
+\frac{\log X}{\log(6/5)} + O(1) \le 5.49\log X + O(1)
+\]
+distinct LCM plateaus.
+\end{theorem}
+
+\begin{theorem}[Quadratic-reciprocity obstructions]\label{thm:qr}
+Let $n \ge 10$ be an exception. Set $\mathcal S_1 := \{p \in (n/2, n] : p \equiv 1 \pmod 4\}$, $S_1 := \prod_{p\in\mathcal S_1} p$, $S_3 := \prod_{n/2 < p \le n,\, p\equiv 3\pmod 4} p$, and $N_{\mathrm{top}} := L_n / (S_1 S_3)$. Then:
+\begin{enumerate}
+\item $\left(\frac{L_n/p}{p}\right) = +1$ for every $p \in \mathcal S_1$;
+\item $\left(\frac{N_{\mathrm{top}} S_3}{S_1}\right) = +1$ (all $\binom{|\mathcal S_1|}{2}$ cross-symbols cancel by Gauss quadratic reciprocity);
+\item $\left(\frac{L_n/p}{p}\right) = +1$ for every prime $p \in (\max(\sqrt n, n/3), n/2]$ with $p \equiv 1 \pmod{24}$.
+\end{enumerate}
+\end{theorem}
+
+\section{Proofs}
+
+\begin{proof}[Proof of Lemma~\ref{lem:top}]
+For prime $p \in (n/2, n]$, $p$ is the unique multiple of $p$ in $\{1,\dots,n\}$ and $p \parallel L_n$, so $p \mid (L_n/k)$ for all $k \in \{1,\dots,n\} \setminus \{p\}$. Reducing~\eqref{eq:int} modulo $p$ gives $\delta_p (L_n/p) \equiv \pm 1 \pmod p$. Since $\pm 1 \not\equiv 0 \pmod p$, we must have $\delta_p \in \{-1,1\}$, and squaring gives~\eqref{eq:sq}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:spacing}]
+Assume $n_1 < n_2$ are exceptions with $L_{n_1} \neq L_{n_2}$ and $n_2 = (1+t)n_1$, $0 < t \le \frac{1}{5} - \varepsilon$. Then $M := L_{n_2}/L_{n_1} \in \mathbb Z_{\ge 2}$ satisfies $\log M = \psi(n_2) - \psi(n_1) = (t + o(1)) n_1$ by the Prime Number Theorem. Let $\mathcal P_{\mathrm{same}} := \{p \text{ prime} : n_2/2 < p \le n_1\}$ and $P := \prod_{p \in \mathcal P_{\mathrm{same}}} p$, so $\log P = \vartheta(n_1) - \vartheta(n_2/2) = (\frac{1-t}{2} + o(1)) n_1$. For every $p \in \mathcal P_{\mathrm{same}}$, we have $L_{n_2}/p = M(L_{n_1}/p)$, so Lemma~\ref{lem:top} at $n_1$ and $n_2$ gives
+\[
+1 \equiv \left(\frac{L_{n_2}}{p}\right)^2 = M^2 \left(\frac{L_{n_1}}{p}\right)^2 \equiv M^2 \pmod p.
+\]
+Thus $p \mid (M^2 - 1)$ for all $p \in \mathcal P_{\mathrm{same}}$, and hence $P \mid (M^2 - 1)$. Since $M \ge 2$, $M^2 - 1 > 0$. On the other hand, $t \le \frac{1}{5} - \varepsilon$ implies $2t < \frac{1-t}{2}$, so for sufficiently large $n_1$ we have $0 < M^2 - 1 < P$, contradicting $P \mid (M^2 - 1)$. Covering $[N_0, X]$ by blocks of ratio $6/5 - \varepsilon$ gives the logarithmic count, with $1/\log(6/5) \approx 5.4848 < 5.49$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:qr}]
+(1) For $p \in \mathcal S_1$, $\left(\frac{-1}{p}\right) = +1$, so $L_n/p \equiv \pm 1 \pmod p$ implies $\left(\frac{L_n/p}{p}\right) = +1$.
+
+(2) Multiplying (1) over all $p \in \mathcal S_1$ yields
+\[
+1 = \left(\frac{N_{\mathrm{top}} S_3}{S_1}\right) \prod_{\{p,q\} \subset \mathcal S_1} \left(\frac{q}{p}\right)\left(\frac{p}{q}\right) = \left(\frac{N_{\mathrm{top}} S_3}{S_1}\right),
+\]
+since $\left(\frac{q}{p}\right)\left(\frac{p}{q}\right) = +1$ for $p \equiv q \equiv 1 \pmod 4$.
+
+(3) For prime $p \in (\max(\sqrt n, n/3), n/2]$ with $p \equiv 1 \pmod{24}$, the only multiples of $p$ in $\{1,\dots,n\}$ are $p$ and $2p$, and $p \parallel L_n$. Multiplying~\eqref{eq:int} by $2$ and reducing modulo $p$ gives $(2\delta_p + \delta_{2p})(L_n/p) \equiv \pm 2 \pmod p$, so $c := 2\delta_p + \delta_{2p} \in \{\pm 1, \pm 2, \pm 3\}$. Since $p \equiv 1 \pmod{24}$, we have $\left(\frac{-1}{p}\right) = \left(\frac{2}{p}\right) = \left(\frac{3}{p}\right) = +1$, whence $\left(\frac{c}{p}\right) = \left(\frac{\pm 2}{p}\right) = +1$ and therefore $\left(\frac{L_n/p}{p}\right) = +1$.
+\end{proof}
+
+\section{Finite Verification, Bridge to Problem \#288, and Lean~4 Formalization}
+Using exact meet-in-the-middle integer arithmetic (\texttt{scripts/verify\_erdos317\_part2.py}), we verify that for $1 \le n \le 14$, equality in~\eqref{eq:317} holds if and only if $n \in \{1,2,3,4\}$. Across $10 \le n \le 2000$ ($1988$ values with $\mathcal S_1 \neq \emptyset$), the single global Jacobi symbol in Theorem~\ref{thm:qr}(2) rules out $966/1988$ ($48.6\%$), and Theorem~\ref{thm:qr}(1) leaves zero survivors for all $89 \le n \le 2000$ (largest survivor $n = 88$).
+
+\begin{remark}[Bridge to Erd\H{o}s--Graham Problem~\#288]
+In Erd\H{o}s~\#288 ($H_n + \frac{1}{c} + \frac{1}{c+1} \in \mathbb Z$), writing $H_n = U/Q$ in lowest terms and $g = L_n/Q$, top-band primes $p \in (n/2,n]$ satisfy $(L_n/p)^2 \equiv g^2 \pmod p$. In the density-$1$ case $g=1$, this is identical to~\eqref{eq:sq}. Proving unconditionally that~\eqref{eq:sq} fails for all large $n$ remains open because the squarefree conductor in Theorem~\ref{thm:qr}(2) has logarithm $\asymp n$, placing even GRH least-nonresidue bounds at $O(n^2) \gg n$.
+\end{remark}
+
+The algebraic and quadratic-reciprocity core of Lemma~\ref{lem:top} and Theorems~\ref{thm:spacing}--\ref{thm:qr} is formalized in Lean~4.36.0 (\texttt{lean/Erdos317Part2.lean}) with zero \texttt{sorry} and standard axioms only.
+
+\end{document}
