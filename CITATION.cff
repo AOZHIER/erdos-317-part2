@@ -5,8 +5,6 @@ type: software
 authors:
   - family-names: Yuan
     given-names: Ao
-  - family-names: Gao
-    given-names: Qikai
 date-released: "2026-12-19"
 version: "0.1.0-preprint"
 license: MIT

@@ -1,6 +1,6 @@
 # On the Strict Lower Bound for Signed Harmonic Sums (Erdős–Graham Problem #317, Part 2)
 
-> **Authors**: Ao Yuan (袁奥, First Author) and Qikai Gao (高祺凯, Second Author)  
+> **Author**: Ao Yuan (袁奥)  
 > **Date**: December 19, 2026 (Preprint v0.1.0)  
 > **Target Venues**: *Integers* (Short Note) / arXiv (`math.NT`).  
 > **Scope**: Establishes unconditional logarithmic LCM-plateau sparsity, exact Gauss quadratic-reciprocity obstructions (top-band and $k=2$ mod-$24$ layer), exact finite verification ($n \le 14$ exhaustive, $n \le 2000$ QR), and Lean 4.36.0 machine verification of the core lemmas. Does **not** claim a complete resolution of Erdős #317 Part 2 for all sufficiently large $n$.

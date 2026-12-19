@@ -12,7 +12,7 @@ Erdős–Graham Problem #317 Part 2:
 
   `|∑_{k=1}^n δ_k / k| > 1 / lcm(1, ..., n)` for `δ_k ∈ {-1, 0, 1}` (nonzero sum).
 
-Authors: Ao Yuan (First Author) and Qikai Gao (Second Author).
+Author: Ao Yuan.
 Zero `sorry`, zero custom axioms.
 -/
 

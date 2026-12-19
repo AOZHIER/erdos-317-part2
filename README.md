@@ -1,6 +1,6 @@
 # Erdos-Graham Problem #317 (Part 2): LCM-Plateau Sparsity, Quadratic-Reciprocity Obstructions, and Lean 4 Verification
 
-> **Authors**: Ao Yuan (袁奥, First Author) and Qikai Gao (高祺凯, Second Author)  
+> **Author**: Ao Yuan (袁奥)  
 > **Problem Reference**: Erdős–Graham (1980), [`erdosproblems.com/317`](https://www.erdosproblems.com/317), Google DeepMind *Formal Conjectures* (`erdos_317.variants.claim2`).  
 > **Scope & Honesty**: This repository establishes **unconditional partial results** (logarithmic LCM-plateau sparsity, exact Gauss quadratic-reciprocity obstructions, finite exact verification, and zero-`sorry` Lean 4.36.0 proofs of the algebraic/QR core). **It does NOT claim a full resolution of Erdős #317 Part 2 for all sufficiently large $n$.**
 
