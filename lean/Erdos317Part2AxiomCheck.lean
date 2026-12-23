@@ -1,4 +1,4 @@
-﻿import Erdos317Part2
+import Erdos317Part2
 
 #print axioms Erdos317Part2.top_band_sq_mod_p
 #print axioms Erdos317Part2.plateau_ratio_dvd_sq_sub_one

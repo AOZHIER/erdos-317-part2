@@ -1,9 +1,9 @@
 # On the Strict Lower Bound for Signed Harmonic Sums (Erdős–Graham Problem #317, Part 2)
 
-> **Author**: Ao Yuan (袁奥)  
-> **Date**: December 19, 2026 (Preprint v0.1.0)  
-> **Target Venues**: *Integers* (Short Note) / arXiv (`math.NT`).  
-> **Scope**: Establishes unconditional logarithmic LCM-plateau sparsity, exact Gauss quadratic-reciprocity obstructions (top-band and $k=2$ mod-$24$ layer), exact finite verification ($n \le 14$ exhaustive, $n \le 2000$ QR), and Lean 4.36.0 machine verification of the core lemmas. Does **not** claim a complete resolution of Erdős #317 Part 2 for all sufficiently large $n$.
+> **Author**: Ao Yuan (袁奥)
+> **Date**: December 23, 2026 (Preprint v0.2.0)
+> **Target Venues**: *Integers* (Short Note) / arXiv (`math.NT`).
+> **Scope**: Establishes unconditional logarithmic LCM-plateau sparsity, exact Gauss quadratic-reciprocity obstructions (top-band and $k=2$ mod-$24$ layer), exact finite verification ($n \le 200000$ by interval certificates, $n \le 2000$ QR), and Lean 4.36.0 machine verification of the core lemmas. Does **not** claim a complete resolution of Erdős #317 Part 2 for all sufficiently large $n$.
 
 ---
 
@@ -48,12 +48,12 @@ $$
 3. *($k = 2$ layer mod-$24$ obstruction)* For every prime $p \in (\max(\sqrt n, n/3), n/2]$ with $p \equiv 1 \pmod{24}$, we likewise have $\left(\frac{L_n / p}{p}\right) = +1$.
 
 **Proposition 3 (Finite Exact Verification).**
-1. *For $1 \le n \le 14$, equality $|\sum_{k=1}^n \delta_k/k| = 1/L_n$ holds if and only if $n \in \{1, 2, 3, 4\}$.*
+1. *For $1 \le n \le 200000$, equality $|\sum_{k=1}^n \delta_k/k| = 1/L_n$ holds if and only if $n \in \{1, 2, 3, 4\}$.*
 2. *Across all $1988$ integers $10 \le n \le 2000$ with $\mathcal S_1 \ne \emptyset$, the single global Jacobi symbol (1.4) equals $-1$ for $966/1988$ ($48.6\%$) of endpoints, and pointwise Theorem 2(1) eliminates every integer in $89 \le n \le 2000$ (the largest survivor is $n = 88$).*
 
 ---
 
-## 2. Proofs (Elementary, Self-Contained)
+## 2. Proofs
 
 ### Proof of Lemma 1
 Let $p \in (n/2, n]$ be prime. Since $2p > n$, the only integer $k \in \{1, \dots, n\}$ divisible by $p$ is $k = p$, and $p \parallel L_n$. Hence $p \mid (L_n / k)$ for every $k \in \{1, \dots, n\} \setminus \{p\}$. Reducing (1.2) modulo $p$ gives
@@ -81,7 +81,11 @@ $$
 $$
 so for all sufficiently large $n_1$ we have $\log(M^2 - 1) < 2\log M = (2t + o(1)) n_1 < \left(\frac{1-t}{2} + o(1)\right) n_1 = \log P$, i.e. $0 < M^2 - 1 < P$, contradicting $P \mid (M^2 - 1)$.
 
-For the counting corollary, fix $0 < \varepsilon < 1/5$ and let $N_0(\varepsilon)$ be the threshold above which no two distinct LCM plateaus with ratio $\le 6/5 - \varepsilon$ can both contain exceptions. Partitioning $[N_0, X]$ into dyadic-like blocks of ratio $6/5 - \varepsilon$, each block contains at most one exceptional LCM plateau, giving at most $\frac{\log X}{\log(6/5 - \varepsilon)} + O_\varepsilon(1)$ plateaus; choosing $\varepsilon$ small enough yields $\le 5.49\log X + O(1)$ since $1/\log(6/5) \approx 5.4848$. $\square$
+To retain a bounded additive error at the limiting coefficient, select the first exception on each exceptional plateau and write these representatives in increasing order. If there are only finitely many, both conclusions are immediate. Otherwise let $n<m$ be consecutive representatives. The unconditional bound of Fiori, Kadiri and Swidinsky ([arXiv:2204.02588](https://arxiv.org/abs/2204.02588)) gives $\psi(x)=x+O(x/(\log x)^2)$. The same estimate holds for $\vartheta$ since higher prime powers contribute $O(\sqrt{x}(\log x)^2)$.
+
+When $m\le 2n$, insert these estimates in $\log P<2\log M$ to obtain $n-m/2<2(m-n)+O(n/(\log n)^2)$, uniformly. Thus $m/n\ge6/5-C/(\log n)^2$ for some absolute $C>0$. This also holds when $m>2n$. For large $n$ the right side exceeds one, so $\log m-\log n\ge\log(6/5)-C/(\log n)^2$. The spacing result with $\varepsilon=1/10$ gives eventual growth by a factor exceeding $1.1$. Thus the logarithms of the representatives grow at least linearly in their indices, and the errors have bounded sum. Telescoping up to the last representative at most $X$ gives at most $\log X/\log(6/5)+O(1)$ such plateaus.
+
+Furthermore, the reciprocal sum over all exceptional integers converges. Indeed, for a sufficiently large fixed $K$, the estimate for $\vartheta$ gives a prime in $(n,n+Kn/(\log n)^2]$ for all sufficiently large $n$, by subtraction at the endpoints. This prime ends the current plateau at the latest just before it. The exceptional integers on the plateau with first representative $n$ contribute at most $O(1/(\log n)^2)$ in total, which is summable as above.
 
 ### Proof of Theorem 2
 1. For $p \in \mathcal S_1$, $p \equiv 1 \pmod 4 \implies \left(\frac{-1}{p}\right) = +1$. By Lemma 1, $L_n/p \equiv \pm 1 \pmod p$, so $\left(\frac{L_n/p}{p}\right) = \left(\frac{\pm 1}{p}\right) = +1$.
@@ -100,13 +104,14 @@ For the counting corollary, fix $0 < \varepsilon < 1/5$ and let $N_0(\varepsilon
 
 ## 3. Structural Bridge to Erdős #288 and Remaining Open Barrier
 
-Consider Erdős–Graham Problem #288 in the $x = 0, h = 2$ regime ($H_n + \frac{1}{c} + \frac{1}{c+1} = m$). Writing $H_n = U/Q$ in lowest terms and $g = L_n / Q$, on the top band $p \in (n/2, n]$ the $h = 2$ tail equation forces $(L_n/p)^2 \equiv g^2 \pmod p$. In the density-$1$ case $g = 1$ ($\operatorname{den}(H_n) = L_n$), this condition is **literally identical** to (1.3)!
+Suppose $n,c$ are positive integers with $H_n+1/c+1/(c+1)\in\mathbb Z$, and write $H_n=U/Q$ in lowest terms with $Q>0$. Put $g=L_n/Q$. Since $(2c+1)/(c(c+1))$ is reduced, $Q=c(c+1)$ and $U\equiv-(2c+1)\pmod Q$. At a top-band prime $p$, reduction gives $gU=L_nH_n\equiv L_n/p\not\equiv0\pmod p$. Thus $p\nmid g$, so $p\mid Q$ and $U^2\equiv 4Q+1\equiv1\pmod p$. Consequently $(L_n/p)^2\equiv g^2\pmod p$. When $g=1$ this recovers the same necessary congruence.
 
-**Why full single-$n$ exclusion remains open**: Even for the weakened quadratic-reciprocity consequence (Theorem 2(1)), the squarefree conductor $K_n = S_3 M_{\mathrm{mid}} Q_{\mathrm{lo}}(n)$ satisfies $\log K_n \sim \frac{3}{4} n$. For a generic modulus $K_n$, even assuming the Generalized Riemann Hypothesis (GRH), the least quadratic nonresidue bound is $O((\log K_n)^2) = O(n^2) \gg n$. Thus proving unconditionally that every sufficiently large $n$ admits a prime $p \in \mathcal S_1$ with $\left(\frac{L_n/p}{p}\right) = -1$ must exploit the special $n$-smooth structure of $L_n$ beyond generic character-sum bounds.
+The first version incorrectly described $g=1$ as a density-one case among all positive integers. For $u=3^j$ with $j\ge1$ and $2u\le n<3u$, all terms of $L_nH_n$ except those at $u,2u$ vanish modulo 3. The remaining terms sum to $3L_n/(2u)$, so $3\mid\gcd(L_n,L_nH_n)=g$. Up to $3u-1$ this interval alone supplies $u$ exceptions to $g=1$, ruling out density one.
 
----
+The spacing and summability arguments still allow infinitely many isolated exceptional plateaus.
 
-## 4. Machine Verification and Reproduction
+## 4. Finite verification and formalization
 
-- **Exact Python script**: `scripts/verify_erdos317_part2.py` (pure standard library, zero floats, `EXIT=0`).
-- **Lean 4.36.0 kernel verification**: `lean/Erdos317Part2.lean` proves all 6 core algebraic and quadratic-reciprocity lemmas (`top_band_sq_mod_p`, `plateau_ratio_dvd_sq_sub_one`, `prod_primes_dvd`, `plateau_spacing_contradiction`, `qr1_legendre_eq_one`, `k2_mod24_legendre_eq_one`) with zero `sorry` and standard axioms only (see `lean/axioms.txt`).
+Exact integer arithmetic certifies that among $1\le n\le200000$ equality occurs precisely at $1,2,3,4$. The sums $1$, $1/2$, $1/2-1/3$ and $1/3-1/4$ give the four witnesses. The remaining interval is partitioned into 18117 blocks $[a,b]$ of constant $L_n$. Each row supplies a prime $p$ and a residue $r$ with $p\le a\le b<2p$, $0<r<p$, $L_a\bmod p^2=pr$ and $r^2\not\equiv1\pmod p$. The top-band lemma excludes every integer of that block. An independent replay reconstructs the prime powers by trial division, updates the LCM at each jump and checks the full coverage and each row.
+
+See the [certificate](../scripts/cover.csv), [replay](../scripts/replay.py) and [recorded computations](../checks/finite.txt). The original [six Lean lemmas](../lean/Erdos317Part2.lean) and [four additional theorems](../lean/Bridge.lean) have a [per-declaration audit](../checks/audit.txt). The analytic estimates, global Jacobi cancellation, and certificate replay are outside that Lean verification. See the [README](../README.md) for commands.

@@ -1,0 +1,34 @@
+python -B
+verify_erdos317_part2.py
+SMALL_N_EXACT OK (n=1..14): equality 1/L_n holds iff n in [1, 2, 3, 4]
+THEOREM_1_THRESHOLD OK: exact crossover lambda = 6/5 (5.49 log X plateaus)
+THEOREM_2_QR OK (n=10..2000): QR-2 verified=1988, single-Jacobi killed=966/1988 (48.6%), max QR-1 survivor=88 (0 in 89..2000), k2_mod24 checks=108
+PASS Erdos #317 Part 2 finite exact checks only
+
+
+EXIT=
+0
+seconds=
+0.62
+python -B
+check.py
+Small witnesses, boundary and random tests OK
+QR empty, global -1, pointwise survivors incl. empty: [10, 11, 12] 966 [10, 11, 12, 13, 14, 15, 23, 24, 27, 28, 32, 33, 34, 35, 36, 47, 48, 53, 54, 55, 56, 57, 58, 83, 84, 85, 86, 87, 88]
+Layer two (n,p) tests, negative symbols: 4976 2351
+Range, covered, plateau count, SHA256: (5, 200000) 199996 18117 aec37b4ac97be7c7ea8cb190e3fdfea1b7f0acf5df8624ceead30a31d792bbd9
+Success in 3.18 seconds
+
+
+EXIT=
+0
+seconds=
+4.12
+python -B
+replay.py
+Independent replay OK for [5,200000], intervals: 18117
+
+
+EXIT=
+0
+seconds=
+2.39

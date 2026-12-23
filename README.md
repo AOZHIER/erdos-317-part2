@@ -1,63 +1,50 @@
-# Erdos-Graham Problem #317 (Part 2): LCM-Plateau Sparsity, Quadratic-Reciprocity Obstructions, and Lean 4 Verification
+# Erdős–Graham Problem #317, Part 2
 
-> **Author**: Ao Yuan (袁奥)  
-> **Problem Reference**: Erdős–Graham (1980), [`erdosproblems.com/317`](https://www.erdosproblems.com/317), Google DeepMind *Formal Conjectures* (`erdos_317.variants.claim2`).  
-> **Scope & Honesty**: This repository establishes **unconditional partial results** (logarithmic LCM-plateau sparsity, exact Gauss quadratic-reciprocity obstructions, finite exact verification, and zero-`sorry` Lean 4.36.0 proofs of the algebraic/QR core). **It does NOT claim a full resolution of Erdős #317 Part 2 for all sufficiently large $n$.**
+**Ao Yuan (袁奥)** · v0.2.0-preprint · 23 December 2026 · [MIT](LICENSE)
 
----
+[中文学习讲义 PDF](manuscript/Part2.pdf) · [English paper](manuscript/Erdos317_Part2_Sparsity_QR.md) · [LaTeX](manuscript/Erdos317_Part2_Sparsity_QR.tex) · [交接与时间轴 / Timeline](HANDOFF.md) · [Zenodo versions](https://doi.org/10.5281/zenodo.25419344)
 
-## 1. Problem Statement
+**Partial results.** [Problem 317](https://www.erdosproblems.com/317) asks in its [second part](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/317.lean) whether, for all sufficiently large $n$, every nonzero signed harmonic sum satisfies
 
-Let $L_n := \operatorname{lcm}(1, 2, \dots, n)$. Erdős–Graham Problem #317 (Part 2) asks whether for all sufficiently large $n$, every nonzero signed reciprocal sum with $\delta_k \in \{-1, 0, 1\}$ satisfies
-$$\left|\sum_{k=1}^{n} \frac{\delta_k}{k}\right| > \frac{1}{L_n}.$$
-Since the non-strict inequality $\ge 1/L_n$ is immediate, an exception at $n$ is equivalent to the integer equation
-$$\sum_{k=1}^{n} \delta_k \frac{L_n}{k} = \pm 1 \qquad (\delta_k \in \{-1, 0, 1\}).$$
+$$\left|\sum_{k=1}^n\frac{\delta_k}{k}\right|>\frac1{L_n},\qquad \delta_k\in\{-1,0,1\},\quad L_n=\operatorname{lcm}(1,\ldots,n).$$
 
----
+Call $n$ exceptional if equality is possible. The general finiteness of the exceptional set $E$ remains unresolved here.
 
-## 2. Main Results
+## Results and evidence
 
-1. **Lemma 1 (Top-Band Congruence, Lean 4 verified)**: If $n$ is an exception, then for every prime $p \in (n/2, n]$, $\delta_p \in \{-1, 1\}$ and
-   $$\left(\frac{L_n}{p}\right)^2 \equiv 1 \pmod p.$$
-2. **Theorem 1 (Unconditional LCM-Plateau Spacing & Logarithmic Sparsity, core Lean 4 verified)**: For every fixed $\varepsilon > 0$ and all sufficiently large $n_1 < n_2$ on distinct LCM plateaus ($L_{n_1} \ne L_{n_2}$) with $n_2 \le \left(\frac{6}{5} - \varepsilon\right) n_1$, at most one of $n_1, n_2$ can be an exception. Consequently, all exceptions $n \le X$ lie in at most
-   $$\frac{\log X}{\log(6/5)} + O(1) \le 5.49\log X + O(1)$$
-   distinct LCM plateaus (exponentially sparse in LCM plateaus).
-3. **Theorem 2 (Quadratic-Reciprocity Obstructions & Global Jacobi Cancellation, core Lean 4 verified)**:
-   - Let $\mathcal S_1 = \{p \in (n/2, n] : p \equiv 1 \pmod 4\}$, $S_1 = \prod_{p\in\mathcal S_1} p$, $S_3 = \prod_{n/2 < p \le n,\, p\equiv 3\pmod 4} p$, and $N_{\mathrm{top}} = L_n / (S_1 S_3)$. Every exception must satisfy
-     $$\left(\frac{L_n / p}{p}\right) = +1 \quad (\forall p \in \mathcal S_1), \qquad \left(\frac{N_{\mathrm{top}} S_3}{S_1}\right) = +1.$$
-   - On the second layer $k = 2$, for every prime $p \in (n/3, n/2]$ with $p \equiv 1 \pmod{24}$, the free choices $\delta_p, \delta_{2p} \in \{-1, 0, 1\}$ still unconditionally force $\left(\frac{L_n / p}{p}\right) = +1$.
-4. **Finite Exact Verification & Structural Bridge to Erdős #288**:
-   - Exact meet-in-the-middle search verifies that for $1 \le n \le 14$, equality $1/L_n$ occurs **if and only if $n \in \{1, 2, 3, 4\}$**.
-   - Across $10 \le n \le 2000$ ($1988$ endpoints with $\mathcal S_1 \ne \emptyset$), the single global Jacobi symbol kills $966/1988$ ($48.6\%$), and pointwise QR leaves **zero survivors for all $89 \le n \le 2000$** (largest survivor $n = 88$).
-   - The top-band obstruction $(L_n/p)^2 \equiv 1 \pmod p$ coincides symbol-for-symbol with the $g = 1$ ($\operatorname{den}(H_n) = L_n$) top-band sub-target (M3-A) of Erdős–Graham Problem #288 ($x = 0, h = 2$).
+| Result | Evidence |
+|---|---|
+| For every top-band prime $n/2<p\le n$, an exception forces $(L_n/p)^2\equiv1\pmod p$. For exceptions $n<m$ on distinct plateaus, the product of primes in $(m/2,n]$ is strictly smaller than $(L_m/L_n)^2$. | [Six original theorems](lean/Erdos317Part2.lean) and [four new theorems](lean/Bridge.lean) starting at the rational equality |
+| The Legendre symbol of $L_n/p$ must be $+1$ for top-band primes congruent to 1 modulo 4, and for $2p\le n<3p$ when $p\equiv1\pmod{24}$. | [Lean signatures and axiom audit](checks/audit.txt). The global Jacobi product is proved in the paper. |
+| Up to $X$, exceptions occupy at most $\log X/\log(6/5)+O(1)$ distinct LCM plateaus. Also $\sum_{n\in E}1/n<\infty$. | [Analytic proof](manuscript/Erdos317_Part2_Sparsity_QR.md) with the quantitative prime number theorem, also on pp. 3–4 and 8 of the [Chinese notes](manuscript/Part2.pdf) |
+| $E\cap[1,200000]=\{1,2,3,4\}$. | [18,117 interval certificates](scripts/cover.csv) and [independent exact integer replay](scripts/replay.py), outside Lean |
 
----
+The [revision history](HANDOFF.md) explains why the bounded error in the count needs a quantitative estimate and why the density-one claim about the denominator of $H_n$ in the first version was removed.
 
-## 3. Repository Layout & One-Command Reproduction
+## Reproduce the checks
 
-```text
-erdos-317-part2/
-├── README.md
-├── CITATION.cff
-├── LICENSE
-├── manuscript/
-│   ├── Erdos317_Part2_Sparsity_QR.md    # Full exposition (English + Chinese study notes)
-│   └── Erdos317_Part2_Sparsity_QR.tex   # Ready-to-compile LaTeX short note (Integers / arXiv style)
-├── scripts/
-│   └── verify_erdos317_part2.py         # Pure stdlib exact arithmetic verifier (zero floats)
-└── lean/
-    ├── Erdos317Part2.lean               # 6 zero-sorry Lean 4.36.0 theorems
-    ├── Erdos317Part2AxiomCheck.lean     # Per-declaration #print axioms script
-    └── axioms.txt                       # Recorded Lean 4.36.0 axiom audit output
-```
+From the repository root with Python 3.10 or later, keep assertions enabled. The first two scripts use the standard library. The third uses SymPy 1.14 and regenerates the certificate in memory to compare against the supplied file.
 
-### Reproduce Exact Arithmetic Checks (Python 3.10+, Standard Library Only)
-```bash
+~~~sh
 python -B scripts/verify_erdos317_part2.py
-```
+python -B scripts/replay.py
+python -B scripts/check.py
+~~~
 
----
+See [recorded results](checks/finite.txt). For Lean 4.36.0 with dependencies available, run the following from the lean directory. The default build covers the original library. Compile the new module explicitly before the combined audit.
 
-## 4. Transparency & AI Disclosure
+~~~sh
+cd lean
+lake build
+lake env lean -E warning Erdos317Part2AxiomCheck.lean
+lake env lean -E warning -o .lake/build/lib/lean/Bridge.olean Bridge.lean
+lake env lean -E warning Audit.lean
+lake env leanchecker -v Erdos317Part2
+lake env leanchecker -v Bridge
+~~~
 
-AI coding and proof-exploration assistants were used during exploratory literature checks, script generation, and Lean 4 tactic drafting. All finite arithmetic checks run deterministically in pure Python integer arithmetic, and the core algebraic/QR lemmas in `lean/Erdos317Part2.lean` are mechanically verified by the Lean 4.36.0 kernel (zero `sorry`, standard axioms only).
+[Cached rebuild script](lean/rebuild.py) accepts the path to an existing Lake packages directory containing prebuilt libraries. The [audit](checks/audit.txt) used Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. All ten public theorems depend only on the three standard axioms listed there. The analytic arguments and finite data are checked separately.
+
+## Citation and disclosure
+
+Use [CITATION.cff](CITATION.cff) for authorship and version metadata. [SHA256SUMS.txt](SHA256SUMS.txt) covers the distributed files except the manifest itself. AI assistants helped with literature checks, code, tactic drafting, mathematical review, translation and exposition.

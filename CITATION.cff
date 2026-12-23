@@ -5,8 +5,8 @@ type: software
 authors:
   - family-names: Yuan
     given-names: Ao
-date-released: "2026-12-19"
-version: "0.1.0-preprint"
+date-released: "2026-12-23"
+version: "0.2.0-preprint"
 license: MIT
 keywords:
   - erdos-problems
@@ -15,3 +15,5 @@ keywords:
   - quadratic-reciprocity
   - lean4
   - number-theory
+repository-code: "https://github.com/AOZHIER/erdos-317-part2"
+abstract: "Partial results on the strict lower bound for signed harmonic sums. Includes a plateau counting proof, local congruences, ten Lean theorems and a finite certificate through 200000."
