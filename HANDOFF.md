@@ -1,6 +1,6 @@
 # 第 317 题第二问 · 续写入口与时间轴
 
-[首页](README.md) · [中文 PDF](manuscript/Part2.pdf) · [排版源文件](manuscript/Part2.typ) · [英文正文](manuscript/Erdos317_Part2_Sparsity_QR.md) · [英文 TeX](manuscript/Erdos317_Part2_Sparsity_QR.tex) · [Zenodo 版本系列](https://doi.org/10.5281/zenodo.25419344)
+[首页](README.md) · [中文 PDF](manuscript/Part2.pdf) · [排版源文件](manuscript/Part2.typ) · [英文正文](manuscript/Erdos317_Part2_Sparsity_QR.md) · [英文 TeX](manuscript/Erdos317_Part2_Sparsity_QR.tex) · [本版 DOI](https://doi.org/10.5281/zenodo.25562241) · [Zenodo 版本系列](https://doi.org/10.5281/zenodo.25419344)
 
 ## 待解决的命题
 
@@ -20,7 +20,11 @@
 | 2026-12-19 14:02:26 | 首版 Zenodo 记录创建 | [10.5281/zenodo.25419345](https://doi.org/10.5281/zenodo.25419345) |
 | 2026-12-23 10:24 | 定位并修正独立公理检查文件开头的 UTF-8 BOM，统一换行符 | [检查文件](lean/Erdos317Part2AxiomCheck.lean) |
 | 2026-12-23 10:26–10:28 | 十条定理公理审计和两个模块重放通过。区间证书独立复算到 200000 | [Lean 日志](checks/audit.txt) · [计算日志](checks/finite.txt) |
-| 2026-12-23 | 补齐精确平台计数，推出例外倒数和收敛，订正密度说法并整理八页中文讲义 | [GitHub v0.2.0-preprint](https://github.com/AOZHIER/erdos-317-part2/releases/tag/v0.2.0-preprint) |
+| 2026-12-23 10:41:28 | 补齐精确平台计数，推出例外倒数和收敛，订正密度说法并整理八页中文讲义 | [457b6cc](https://github.com/AOZHIER/erdos-317-part2/commit/457b6ccad1500f2ed22e40b06bce5f4259e0669c) |
+| 2026-12-23 10:42:10 | 第二版公开发布 | [GitHub v0.2.0-preprint](https://github.com/AOZHIER/erdos-317-part2/releases/tag/v0.2.0-preprint) |
+| 2026-12-23 10:42:17 | Zenodo 新版归档创建，北京时间 18:42:17 | [10.5281/zenodo.25562241](https://doi.org/10.5281/zenodo.25562241) · [记录与下载](https://zenodo.org/records/25562241) |
+
+引用本版请用版本 DOI。Zenodo 的记录创建时间为 2026-12-23T10:42:17.537181Z。归档对应 [v0.2.0-preprint](https://github.com/AOZHIER/erdos-317-part2/tree/v0.2.0-preprint) 的 25 个文件。主分支在归档后补入实际 DOI、时间轴及相应校验和。后续版本发布前请更新引用元数据，避免沿用本版 DOI。
 
 ## 续写时的边界
 

@@ -2,7 +2,7 @@
 
 **Ao Yuan (袁奥)** · v0.2.0-preprint · 23 December 2026 · [MIT](LICENSE)
 
-[中文学习讲义 PDF](manuscript/Part2.pdf) · [English paper](manuscript/Erdos317_Part2_Sparsity_QR.md) · [LaTeX](manuscript/Erdos317_Part2_Sparsity_QR.tex) · [交接与时间轴 / Timeline](HANDOFF.md) · [Zenodo versions](https://doi.org/10.5281/zenodo.25419344)
+[中文学习讲义 PDF](manuscript/Part2.pdf) · [English paper](manuscript/Erdos317_Part2_Sparsity_QR.md) · [LaTeX](manuscript/Erdos317_Part2_Sparsity_QR.tex) · [交接与时间轴 / Timeline](HANDOFF.md) · [Version DOI 10.5281/zenodo.25562241](https://doi.org/10.5281/zenodo.25562241) · [Zenodo versions](https://doi.org/10.5281/zenodo.25419344)
 
 **Partial results.** [Problem 317](https://www.erdosproblems.com/317) asks in its [second part](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/317.lean) whether, for all sufficiently large $n$, every nonzero signed harmonic sum satisfies
 
@@ -44,6 +44,10 @@ lake env leanchecker -v Bridge
 ~~~
 
 [Cached rebuild script](lean/rebuild.py) accepts the path to an existing Lake packages directory containing prebuilt libraries. The [audit](checks/audit.txt) used Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. All ten public theorems depend only on the three standard axioms listed there. The analytic arguments and finite data are checked separately.
+
+## Release and archive
+
+[GitHub v0.2.0-preprint](https://github.com/AOZHIER/erdos-317-part2/releases/tag/v0.2.0-preprint) was published on 2026-12-23 at 10:42:10 UTC. [Zenodo record 25562241](https://zenodo.org/records/25562241) was created at 10:42:17 UTC. The [archived source](https://github.com/AOZHIER/erdos-317-part2/tree/v0.2.0-preprint) is commit [457b6cc](https://github.com/AOZHIER/erdos-317-part2/commit/457b6ccad1500f2ed22e40b06bce5f4259e0669c). The main branch includes the DOI and timestamp added after archiving.
 
 ## Citation and disclosure
 
