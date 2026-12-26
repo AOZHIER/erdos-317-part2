@@ -1,0 +1,27 @@
+# Zenodo & GitHub Release Timestamp Receipt (v0.3.1-preprint)
+
+Repository:           https://github.com/AOZHIER/erdos-317-part2
+Author:               Ao Yuan (袁奥)
+Release Tag:          v0.3.1-preprint
+Annotated Tag SHA:    cdf4d706bc96a7f4b01a4d895a112804ce7eb7ce
+Commit SHA:           c9835f59121389cea509273813855bef03f122c8
+Tree SHA:             f481fa8c0b6956758c670f234d112d961cbde66a
+
+GitHub Release URL:   https://github.com/AOZHIER/erdos-317-part2/releases/tag/v0.3.1-preprint
+GitHub Published:     2026-12-26T09:06:53Z (2026-12-26 17:06:53 GMT+8)
+
+Zenodo Record URL:    https://zenodo.org/records/25652485
+Zenodo Version DOI:   10.5281/zenodo.25652485 (https://doi.org/10.5281/zenodo.25652485)
+Zenodo Concept DOI:   10.5281/zenodo.25419344 (https://doi.org/10.5281/zenodo.25419344)
+Zenodo datePublished: 2026-12-26
+Zenodo dateCreated:   2026-12-26T09:07:38.060028+00:00 (2026-12-26 17:07:38 GMT+8)
+Zenodo dateModified:  2026-12-26T09:07:38.255312+00:00
+
+Archived Bundle:      AOZHIER/erdos-317-part2-v0.3.1-preprint.zip (783,822 bytes)
+Zenodo MD5 Checksum:  md5:85ccbb0ae369ea8e4f83f81393b7fdfb
+
+Version Chain under Concept DOI 10.5281/zenodo.25419344:
+- v0.3.1-preprint | 2026-12-26 | 10.5281/zenodo.25652485
+- v0.3.0-preprint | 2026-12-26 | 10.5281/zenodo.25651670
+- v0.2.0-preprint | 2026-12-23 | 10.5281/zenodo.25562241
+- v0.1.0-preprint | 2026-12-19 | 10.5281/zenodo.25419345

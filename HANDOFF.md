@@ -1,6 +1,6 @@
 # 第 317 题第二问 · 续写入口与时间轴
 
-[首页](README.md) · [v0.3.0 英文 PDF](manuscript/Erdos317_Part2_v030_Structural_Obstructions.pdf) · [v0.3.0 中文总览](manuscript/Erdos317_Part2_v030_zh.md) · [v0.2.0 中文讲义 PDF](manuscript/Part2.pdf) · [审计台账](AUDIT.md) · [死胡同账本](DEAD_ENDS.md) · [本版 DOI 10.5281/zenodo.25651670](https://doi.org/10.5281/zenodo.25651670) · [时间戳回执](checks/v0.3.0_zenodo_timestamp_receipt.txt) · [Zenodo 版本系列](https://doi.org/10.5281/zenodo.25419344)
+[首页](README.md) · [v0.3.1 英文 PDF](manuscript/Erdos317_Part2_v030_Structural_Obstructions.pdf) · [v0.3.1 中文总览](manuscript/Erdos317_Part2_v030_zh.md) · [v0.2.0 中文讲义 PDF](manuscript/Part2.pdf) · [审计台账](AUDIT.md) · [死胡同账本](DEAD_ENDS.md) · [本版 DOI 10.5281/zenodo.25652485](https://doi.org/10.5281/zenodo.25652485) · [时间戳回执](checks/v0.3.1_zenodo_timestamp_receipt.txt) · [Zenodo 版本系列](https://doi.org/10.5281/zenodo.25419344)
 
 ## 待解决的命题与当前最清晰缺口
 
@@ -29,7 +29,9 @@
 | 2026-12-26 08:34:17 | 整合原创增量至 v0.3.0-preprint：17 条原创 Lean 4.36.0 定理（全部 `leanchecker` 通过）、五记录短区间与端点下降定理、修正 CRT 桥接 $M_n=L_{\lfloor n/3\rfloor}D_n$、顶带 $p^2$ 线性型收口与纯有理 $(19,56,130)$ 证书、$R_{m,h}$ $n=168$ 尖峰反证、多核 HNF 行列式坍缩审计、12 项可移植精确复算脚本与死胡同账本 | [8954a62](https://github.com/AOZHIER/erdos-317-part2/commit/8954a628b33bb21542322d63b9ed9a6e2d09f9e6) · [Lean 审计](checks/audit.txt) · [Python 复算](checks/v030_verification.txt) · [DEAD_ENDS.md](DEAD_ENDS.md) |
 | 2026-12-26 08:34:48 | 第三版公开发布（北京时间 16:34:48） | [GitHub v0.3.0-preprint](https://github.com/AOZHIER/erdos-317-part2/releases/tag/v0.3.0-preprint) |
 | 2026-12-26 08:34:53 | Zenodo v0.3.0 归档创建（北京时间 16:34:53） | [10.5281/zenodo.25651670](https://doi.org/10.5281/zenodo.25651670) · [记录与下载](https://zenodo.org/records/25651670) · [回执](checks/v0.3.0_zenodo_timestamp_receipt.txt) |
-| 2026-12-26 | v0.3.1-preprint 严谨性与文献引用全面补强：消除全部悬空内部引用，将 $\det M_h\ne 0$、A/B 局部估值与 $\gamma$ 积分、五带同余（$k\ge 19$）、统一 $1/4$ 格障碍与 Gallai/Heath-Brown 互反分解全部自洽写入正文，新增 `verify_e317_mixed.py`（从零纯有理认证 $\gamma\in[0.46467230,0.46467308]$）与 `verify_e317_reciprocity.py`（共 14 项可移植脚本），核验全部 11 篇 arXiv 预印本及经典期刊卷期页码并更新 LaTeX/PDF 参考文献 | [自洽主证明](manuscript/Closure_LinearForm_And_Reciprocity.md) · [参考文献与出处](SOURCES.md) · [Python 复算](checks/v030_verification.txt) |
+| 2026-12-26 09:06:34 | v0.3.1-preprint 严谨性与文献引用全面补强：消除全部悬空内部引用，将 $\det M_h\ne 0$、A/B 局部估值与 $\gamma$ 积分、五带同余（$k\ge 19$）、统一 $1/4$ 格障碍与 Gallai/Heath-Brown 互反分解全部自洽写入正文，新增 `verify_e317_mixed.py`（从零纯有理认证 $\gamma\in[0.46467230,0.46467308]$）与 `verify_e317_reciprocity.py`（共 14 项可移植脚本），核验全部 11 篇 arXiv 预印本及经典期刊卷期页码并更新 LaTeX/PDF 参考文献 | [c9835f5](https://github.com/AOZHIER/erdos-317-part2/commit/c9835f59121389cea509273813855bef03f122c8) · [自洽主证明](manuscript/Closure_LinearForm_And_Reciprocity.md) · [参考文献与出处](SOURCES.md) · [Python 复算](checks/v030_verification.txt) |
+| 2026-12-26 09:06:53 | v0.3.1-preprint 公开发布（北京时间 17:06:53） | [GitHub v0.3.1-preprint](https://github.com/AOZHIER/erdos-317-part2/releases/tag/v0.3.1-preprint) |
+| 2026-12-26 09:07:38 | Zenodo v0.3.1 归档创建（北京时间 17:07:38） | [10.5281/zenodo.25652485](https://doi.org/10.5281/zenodo.25652485) · [记录与下载](https://zenodo.org/records/25652485) · [回执](checks/v0.3.1_zenodo_timestamp_receipt.txt) |
 
 ## 续写时的边界
 
