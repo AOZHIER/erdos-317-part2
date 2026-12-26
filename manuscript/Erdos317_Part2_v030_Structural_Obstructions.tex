@@ -1,0 +1,121 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\vp}{v_p}
+\title[Signed harmonic sums and Erdős--Graham \#317]{Pointwise sign mixing, short-interval bounds, and structural obstructions for signed harmonic sums}
+\author{Ao Yuan}
+\date{December 25, 2026}
+\begin{document}
+\begin{abstract}
+We give an auditable collection of unconditional structural results for the strict lower-bound problem in Erdős--Graham Problem~\#317, Part~2, together with a certified closure of two linear-form interfaces. The results include a top-band congruence, LCM-plateau spacing, the corrected CRT target, a five-record short-interval bound, a Gallai reciprocity decomposition, and exact finite certificates. A two-row linear-form calculation proves the top-band $p^2$ divisibility after admissible cancellation. For the parameter family $(19,56,130)$, a pure rational Robbins certificate gives the height bounds $0.47694550n$ and $0.47661553n$, conditional on an explicitly quoted common-factor interval. The signed three-value problem remains open.\end{abstract}
+\maketitle
+
+\section{Statement and evidence boundary}
+Let $L_n=\lcm(1,\ldots,n)$ and let $\delta_k\in\{-1,0,1\}$. An exception at $n$ is an equality
+\[
+ \sum_{k=1}^n\delta_k\frac{L_n}{k}=\pm1.
+\]
+All theorems labelled unconditional below are proved algebraically or by the cited finite certificate. A statement marked conditional uses the common-factor interval or the five-band Lucas input identified in Section~\ref{sec:closure}. No assertion here proves eventual strictness for every sufficiently large $n$.
+
+\section{Unconditional structural results}
+\begin{lemma}[Top-band congruence]
+If $p\in(n/2,n]$ is prime and an exception exists, then $\delta_p\in\{-1,1\}$ and
+\[
+ (L_n/p)^2\equiv1\pmod p.
+\]
+\end{lemma}
+\begin{proof}
+Modulo $p$, every term except the $k=p$ term vanishes. Thus $\delta_p(L_n/p)\equiv\pm1\pmod p$, and squaring proves the claim.
+\end{proof}
+
+\begin{theorem}[Plateau spacing]
+For each fixed $\varepsilon\in(0,1/5)$, sufficiently large exceptions on distinct LCM plateaus cannot occur at $n_1<n_2\le(6/5-\varepsilon)n_1$. Consequently the number of exceptional plateaus up to $X$ is at most $5.49\log X+O_\varepsilon(1)$.
+\end{theorem}
+\begin{proof}
+Put $M=L_{n_2}/L_{n_1}$. Shared top-band primes divide $M^2-1$. The prime number theorem gives $\log M=(t+o(1))n_1$, and the shared prime product has logarithm $((1-t)/2+o(1))n_1$. For $t<1/5$ this yields $0<M^2-1<P$, contradicting divisibility.
+\end{proof}
+
+\begin{proposition}[Corrected CRT factorization]
+With $m=\lfloor n/3\rfloor$ and $Q_n=\prod_{m<p\le n}p$, one has
+\[
+ L_n=M_nQ_n,\qquad M_n=L_mD_n,
+\]
+where
+\[
+ D_n=\prod_{p\le m}p^{\lfloor\log_p n\rfloor-\lfloor\log_p m\rfloor}.
+\]
+In particular $L_n=L_mQ_n$ is false in general, and $D_{100}=42$.
+\end{proposition}
+
+\begin{theorem}[Five-record short-interval bound]
+The five-record argument for the monotone equality margin gives, for sufficiently large $X$, a point in $[X,1.26X]$ with $B(n)>\exp((0.1301-o(1))n)$. At an equality endpoint the first strict drop occurs no earlier than $(8/7-o(1))n$, and the first equality point on a plateau satisfies $f(n-1)\ge\exp(-(5/6+o(1))n)$. This theorem does not assert finiteness of equality points.
+\end{theorem}
+
+\begin{proposition}[Gallai reciprocity decomposition]
+For the top-band sign graph, the even-degree argument gives a non-homogeneous system $M_Ux=b_U$ and a decomposition $\eta_n(p)=\chi_A(p)+\chi_B(p)$ on the tested primes. The homogeneous comparison $M_Ux=0$ gives $\chi_A(p)+\chi_B(p)=+1$. The Heath--Brown binary-rank lower bound $\rho_n\gg_\varepsilon n^{1/2-\varepsilon}\log n$ is therefore an obstruction on the solution space, not a positivity theorem. GRH/RH explicit-formula consequences are conditional and are not used here.
+\end{proposition}
+
+\section{Top-band linear forms and the closure certificate}\label{sec:closure}
+For the two-row kernel, write $q_d=\sum_i(-i)^dC_i$, $Z_d=L_nI(t^dR_h)$ and $P_d=q_dH_n-I(t^dR_h)$. If $p\in(n/2,n]$ and $p\mid G$, the admissible common factor obeys $\vp(G)\le\vp(w)-1$. The exact identity
+\[
+ Z_d-(L_n/p)q_d=q_d(L_nH_n-L_n/p)-L_nP_d
+\]
+has both terms divisible by $p^2$. The first uses $p\mid q_d$ and $p\mid L_nH_n-L_n/p$. In the second, every right-block summand with $v<j<p$ has one factor from $\binom nj$ and one from $\binom{j+h}{h}$, hence two explicit factors of $p$. Lucas pairing for $j=p+y$ gives $P_d\equiv H_vq_d\equiv0\pmod p$. Thus
+\[
+ p^2\mid Z_d-(L_n/p)q_d,\qquad d=0,1.
+\]
+This is an algebraic Tier~1 closure of the local interface. The complete derivation is recorded in \emph{research/Closure\_LinearForm\_And\_Reciprocity\_20261225.md}.
+
+For $(A,M,B)=(19,56,130)$, the five-band Lucas calculation gives the coefficients
+\[
+ 1,\quad \frac12,\quad-\frac16,\quad\frac1{12},\quad\frac1{30}
+\]
+on the five prime ranges stated in that note. The finite certificate checks all $260$ cases $k=19,20$ and $0\le r<130$. Robbins' rational interval computation, with no floating-point input, gives
+\[
+ \log|\widehat Z_d|\le(0.47694550+o(1))n,
+ \qquad
+ \log|\widehat q_d|\le(0.47661553+o(1))n.
+\]
+The common-factor interval used here is the independently audited input
+\[
+ \gamma\in[0.46467230,0.46467310],\qquad \log G=(\gamma+o(1))n.
+\]
+Consequently the height bounds are conditional on that interval and on the five-band Lucas input. They do not prove the original all-endpoint assertion.
+
+\begin{proposition}[Single-endpoint consequence under the closure inputs]
+Assume the five-band congruences, the height bounds above, and a non-vanishing two-row determinant. If $U_\sigma$ is the top-band prime mass with sign $\sigma$ and $V_\sigma$ is the matched lower-band weight, then
+\[
+ U_{-\sigma}>0.02305n+V_\sigma
+\]
+for all sufficiently large $n$. In the special subset case $\delta_k\in\{0,1\}$ this contradicts the one-sign top band. This is a conditional special-subset obstruction, not a solution of the signed three-value problem.
+\end{proposition}
+
+\section{The explicit $R_{m,h}$ step obstruction}
+For $n=7a$, $m=3a$, and $h=a$, let $c_n(p)$ be the exact exponent of a top-band prime in the largest admissible common factor. Then
+\[
+ c_n(p)=\max\{0,\min(\vp(Q),\vp(L_n^2I),\vp(L_n^2P)-1)\}.
+\]
+This is an unconditional finite identity with the strict top-band cap. For $n=70,105,140,175,210$ the observed generic pattern is $2$ on $(n/2,5n/7]$ and $1$ afterwards. It is not a universal ratio-only theorem. At $n=168$ and $p=97,107$, the exact valuation triple is $(3,3,4)$, so $c_n(p)=3$. The proposed universal step function is therefore refuted by an exact integer spike.
+
+If the generic pattern were assumed outside a controlled exceptional set, its top-band contribution would be
+\[
+ \int_1^{7/5}\frac{d\tau}{\tau^2}+2\int_{7/5}^{2}\frac{d\tau}{\tau^2}=\frac57.
+\]
+This is a heuristic top-band contribution. The full limit $\gamma(3/7,1/7)$ is not established by this observation, and no $E_\infty<0.50$ conclusion follows.
+
+\section{Finite verification and formalization}
+The candidate package includes exact scripts for the ternary spectrum, corrected CRT identities, the two-row determinant, the second-order harmonic audit, the generalized kernels, the $R_{m,h}$ spike, the five-band parameter scan, the reciprocity lock, the local-global interface, and the closure constants. The five Lean modules are inventoried in \emph{lean/ALL\_AXIOMS\_AUDIT.txt}. They are standard-axiom checks for the stated interfaces and do not formalize eventual strictness.
+
+\section{Open boundary and dead ends}
+The $1/4$ top-band lattice limsup, the false bridge-free identity, the fake smooth residues $540$ and $91875$, the bidirectional $k=3$ lock, the fourth-order route, the one-dimensional $0.63$ platform, and the conditional Vojta/ERH/Schanuel directions are recorded in \emph{DEAD\_ENDS\_317.md}. These are stop-loss results. The package does not claim that Erdős--Graham \#317 Part~2 is solved.
+
+\section*{Reproducibility and disclosure}
+Run the entry script \emph{verify\_e317\_v030\_all.py} with the pinned workspace interpreter. The runner records each exit code and ends with \emph{OVERALL\_EXIT=0} when the exact checks pass. The core certificates use integer arithmetic, rational intervals, or Lean kernel checks. Decimal values printed by diagnostic scripts are not trusted as proof inputs. AI assistants helped with exploration, script drafting, formalization interfaces, and editorial assembly. Affiliation, email, TeX review, and any external upload remain human decisions.
+\end{document}

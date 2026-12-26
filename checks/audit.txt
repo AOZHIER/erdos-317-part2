@@ -1,32 +1,47 @@
 [local build directory omitted]
-2026-12-23T18:26:00.620372 lean --version
+2026-12-26T16:26:50.361499 lean --version
 Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
- EXIT=0 seconds=0.12
-2026-12-23T18:26:00.748823 lake --no-cache --wfail build
+ EXIT=0 seconds=0.14
+2026-12-26T16:26:50.498544 lake --no-cache --wfail build
 info: erdos317part2: no previous manifest, creating one from scratch
 info: toolchain not updated; already up-to-date
 ✔ [2/4] Built Erdos317Part2 (14s)
 Build completed successfully (4 jobs).
- EXIT=0 seconds=14.83
-2026-12-23T18:26:15.570523 lake env lean -E warning Erdos317Part2.lean
- EXIT=0 seconds=10.31
-2026-12-23T18:26:25.886879 lake env lean -E warning Erdos317Part2AxiomCheck.lean
+ EXIT=0 seconds=15.19
+2026-12-26T16:27:05.680531 lake env lean -E warning Erdos317Part2.lean
+ EXIT=0 seconds=15.01
+2026-12-26T16:27:20.705966 lake env lean -E warning Erdos317Part2AxiomCheck.lean
 'Erdos317Part2.top_band_sq_mod_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos317Part2.no_unit_sum_of_top_band_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos317Part2.plateau_ratio_dvd_sq_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos317Part2.prod_primes_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos317Part2.plateau_spacing_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos317Part2.qr1_legendre_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos317Part2.k2_mod24_legendre_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
- EXIT=0 seconds=9.02
-2026-12-23T18:26:34.905188 lake env leanchecker -v Erdos317Part2
+'Erdos317Part2.top_band_sign_of_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos317Part2.quotient_two_mul_of_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos317Part2.lcm_second_band_quotient_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos317Part2.second_band_coeff_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ EXIT=0 seconds=12.64
+2026-12-26T16:27:33.338285 lake env leanchecker -v Erdos317Part2
 replaying Erdos317Part2
- EXIT=0 seconds=27.36
-2026-12-23T18:27:02.264327 lake env lean -E warning -o .lake/build/lib/lean/Bridge.olean Bridge.lean
- EXIT=0 seconds=13.38
-2026-12-23T18:27:15.643331 lake env leanchecker -v Bridge
+ EXIT=0 seconds=18.02
+2026-12-26T16:27:51.355058 lake env lean -E warning -o .lake/build/lib/lean/Bridge.olean Bridge.lean
+ EXIT=0 seconds=14.41
+2026-12-26T16:28:05.772199 lake env leanchecker -v Bridge
 replaying Bridge
- EXIT=0 seconds=24.30
-2026-12-23T18:27:39.937450 lake env lean -E warning Audit.lean
+ EXIT=0 seconds=17.52
+2026-12-26T16:28:23.281180 lake env lean -E warning -o .lake/build/lib/lean/Erdos317TopBandLCM.olean Erdos317TopBandLCM.lean
+ EXIT=0 seconds=13.33
+2026-12-26T16:28:36.603007 lake env leanchecker -v Erdos317TopBandLCM
+replaying Erdos317TopBandLCM
+ EXIT=0 seconds=16.42
+2026-12-26T16:28:53.037930 lake env lean -E warning -o .lake/build/lib/lean/Erdos317HighestPowerDisjoint.olean Erdos317HighestPowerDisjoint.lean
+ EXIT=0 seconds=11.59
+2026-12-26T16:29:04.628115 lake env leanchecker -v Erdos317HighestPowerDisjoint
+replaying Erdos317HighestPowerDisjoint
+ EXIT=0 seconds=15.66
+2026-12-26T16:29:20.281280 lake env lean -E warning Audit.lean
 def Erdos317Part2.L : ℕ → ℕ :=
 fun n => (Finset.Icc 1 n).lcm id
 def Erdos317Part2.Hit : ℕ → (ℕ → ℤ) → Prop :=
@@ -39,6 +54,13 @@ fun n δ =>
         (∀ k ∈ Finset.Icc 1 n, k ≠ p → ↑p ∣ ↑(L / k)) →
           ∑ k ∈ Finset.Icc 1 n, δ k * ↑(L / k) = 1 ∨ ∑ k ∈ Finset.Icc 1 n, δ k * ↑(L / k) = -1 →
             (δ p = 1 ∨ δ p = -1) ∧ ↑(L / p) ^ 2 ≡ 1 [ZMOD ↑p]
+@Erdos317Part2.no_unit_sum_of_top_band_failure : ∀ {n L p : ℕ} {δ : ℕ → ℤ},
+  Nat.Prime p →
+    p ∈ Finset.Icc 1 n →
+      (∀ k ∈ Finset.Icc 1 n, δ k = -1 ∨ δ k = 0 ∨ δ k = 1) →
+        (∀ k ∈ Finset.Icc 1 n, k ≠ p → ↑p ∣ ↑(L / k)) →
+          ¬↑(L / p) ^ 2 ≡ 1 [ZMOD ↑p] →
+            ¬(∑ k ∈ Finset.Icc 1 n, δ k * ↑(L / k) = 1 ∨ ∑ k ∈ Finset.Icc 1 n, δ k * ↑(L / k) = -1)
 @Erdos317Part2.plateau_ratio_dvd_sq_sub_one : ∀ {p a1 a2 M : ℕ},
   ↑a1 ^ 2 ≡ 1 [ZMOD ↑p] → ↑a2 ^ 2 ≡ 1 [ZMOD ↑p] → a2 = M * a1 → 1 ≤ M → p ∣ M ^ 2 - 1
 @Erdos317Part2.prod_primes_dvd : ∀ {S : Finset ℕ} {K : ℕ}, (∀ p ∈ S, Nat.Prime p) → (∀ p ∈ S, p ∣ K) → ∏ p ∈ S, p ∣ K
@@ -48,6 +70,25 @@ fun n δ =>
 @Erdos317Part2.k2_mod24_legendre_eq_one : ∀ {p : ℕ} {c a : ℤ} [inst : Fact (Nat.Prime p)],
   p % 24 = 1 →
     c = -3 ∨ c = -2 ∨ c = -1 ∨ c = 1 ∨ c = 2 ∨ c = 3 → c * a ≡ 2 [ZMOD ↑p] ∨ c * a ≡ -2 [ZMOD ↑p] → legendreSym p a = 1
+@Erdos317Part2.top_band_sign_of_residue : ∀ {n L p : ℕ} {δ : ℕ → ℤ} {t ε : ℤ},
+  Nat.Prime p →
+    p ≠ 2 →
+      p ∈ Finset.Icc 1 n →
+        (∀ k ∈ Finset.Icc 1 n, δ k = -1 ∨ δ k = 0 ∨ δ k = 1) →
+          (∀ k ∈ Finset.Icc 1 n, k ≠ p → ↑p ∣ ↑(L / k)) →
+            t = 1 ∨ t = -1 →
+              ε = 1 ∨ ε = -1 → ↑(L / p) ≡ ε [ZMOD ↑p] → ∑ k ∈ Finset.Icc 1 n, δ k * ↑(L / k) = t → δ p * ε = t
+@Erdos317Part2.quotient_two_mul_of_dvd : ∀ {L p : ℕ}, 0 < p → p ∣ L → 2 * p ∣ L → L / p = 2 * (L / (2 * p))
+@Erdos317Part2.lcm_second_band_quotient_identity : ∀ {n p : ℕ},
+  0 < p → 2 * p ∈ Finset.Icc 1 n → (Finset.Icc 1 n).lcm id / p = 2 * ((Finset.Icc 1 n).lcm id / (2 * p))
+@Erdos317Part2.second_band_coeff_ne_zero : ∀ {n L p : ℕ} {δ : ℕ → ℤ},
+  Nat.Prime p →
+    p ∈ Finset.Icc 1 n →
+      2 * p ∈ Finset.Icc 1 n →
+        (∀ k ∈ Finset.Icc 1 n, k ≠ p → k ≠ 2 * p → ↑p ∣ ↑(L / k)) →
+          L / p = 2 * (L / (2 * p)) →
+            ∑ k ∈ Finset.Icc 1 n, δ k * ↑(L / k) = 1 ∨ ∑ k ∈ Finset.Icc 1 n, δ k * ↑(L / k) = -1 →
+              2 * δ p + δ (2 * p) ≠ 0
 @Erdos317Part2.clear_hit : ∀ {n : ℕ} {δ : ℕ → ℤ},
   Erdos317Part2.Hit n δ →
     ∑ k ∈ Finset.Icc 1 n, δ k * ↑(Erdos317Part2.L n / k) = 1 ∨ ∑ k ∈ Finset.Icc 1 n, δ k * ↑(Erdos317Part2.L n / k) = -1
@@ -67,8 +108,23 @@ fun n δ =>
   Erdos317Part2.Hit n δ →
     ∀ [hp : Fact (Nat.Prime p)], p % 24 = 1 → 2 * p ≤ n → n < 3 * p → legendreSym p ↑(Erdos317Part2.L n / p) = 1
 'Erdos317Part2.second_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
- EXIT=0 seconds=12.09
+@Erdos317Part2.lcm_top_band_failure_no_unit_sum : ∀ {n p : ℕ},
+  Nat.Prime p →
+    p ≤ n →
+      n < 2 * p →
+        ¬↑((Finset.Icc 1 n).lcm id / p) ^ 2 ≡ 1 [ZMOD ↑p] →
+          ∀ {δ : ℕ → ℤ},
+            (∀ k ∈ Finset.Icc 1 n, δ k = -1 ∨ δ k = 0 ∨ δ k = 1) →
+              ¬(∑ k ∈ Finset.Icc 1 n, δ k * ↑((Finset.Icc 1 n).lcm id / k) = 1 ∨
+                  ∑ k ∈ Finset.Icc 1 n, δ k * ↑((Finset.Icc 1 n).lcm id / k) = -1)
+'Erdos317Part2.lcm_top_band_failure_no_unit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos317Part2.no_equal_scaled_coprime_above_sqrt : ∀ {n Qp Qq mq j k : ℕ},
+  n.sqrt < Qp → mq < n.sqrt → Qp.Coprime Qq → 1 ≤ k → k ≤ mq → j * Qp = k * Qq → False
+'Erdos317Part2.no_equal_scaled_coprime_above_sqrt' depends on axioms: [propext, Quot.sound]
+ EXIT=0 seconds=12.76
 Audit.lean checked, forbidden tokens in code = 0
 Bridge.lean checked, forbidden tokens in code = 0
+Erdos317HighestPowerDisjoint.lean checked, forbidden tokens in code = 0
 Erdos317Part2.lean checked, forbidden tokens in code = 0
 Erdos317Part2AxiomCheck.lean checked, forbidden tokens in code = 0
+Erdos317TopBandLCM.lean checked, forbidden tokens in code = 0

@@ -86,6 +86,20 @@ theorem top_band_sq_mod_p
   rw [mul_pow, hδp_sq, one_mul] at hsq
   exact hsq
 
+/-- Contrapositive interface: a failed top-band square congruence rules out an exact
+`±1` cleared-denominator sum. -/
+theorem no_unit_sum_of_top_band_failure
+    {n L p : ℕ} {δ : ℕ → ℤ}
+    (hp : p.Prime)
+    (hp_mem : p ∈ Icc 1 n)
+    (hδ : ∀ k ∈ Icc 1 n, δ k = -1 ∨ δ k = 0 ∨ δ k = 1)
+    (hdiv_other : ∀ k ∈ Icc 1 n, k ≠ p → (p : ℤ) ∣ ((L / k : ℕ) : ℤ))
+    (hnot : ¬ (((L / p : ℕ) : ℤ) ^ 2 ≡ 1 [ZMOD (p : ℤ)])) :
+    ¬ ((∑ k ∈ Icc 1 n, δ k * ((L / k : ℕ) : ℤ)) = 1 ∨
+       (∑ k ∈ Icc 1 n, δ k * ((L / k : ℕ) : ℤ)) = -1) := by
+  intro hsum
+  exact hnot (top_band_sq_mod_p hp hp_mem hδ hdiv_other hsum).2
+
 /-- Core Lemma 2 (Plateau Ratio Square Congruence):
 If a shared prime `p` satisfies `(L1/p)^2 ≡ 1 (mod p)` and `(L2/p)^2 ≡ 1 (mod p)`
 with `L2 / p = M * (L1 / p)` and `M ≥ 1`, then `p ∣ (M^2 - 1)`. -/
@@ -233,5 +247,190 @@ theorem k2_mod24_legendre_eq_one
     · exact h3
   rw [legendreSym.mul, hc_leg, one_mul] at hca
   exact hca
+
+
+
+
+/-- Exposed top-band sign interface.  If the top-band residue is a chosen sign
+`ε ∈ {1,-1}`, then an exact target `t ∈ {1,-1}` forces
+`δ p * ε = t`.  This makes the sign bookkeeping available to later CRT
+arguments without asserting any asymptotic statement. -/
+theorem top_band_sign_of_residue
+    {n L p : ℕ} {δ : ℕ → ℤ} {t ε : ℤ}
+    (hp : p.Prime)
+    (hp_ne2 : p ≠ 2)
+    (hp_mem : p ∈ Icc 1 n)
+    (hδ : ∀ k ∈ Icc 1 n, δ k = -1 ∨ δ k = 0 ∨ δ k = 1)
+    (hdiv_other : ∀ k ∈ Icc 1 n, k ≠ p →
+      (p : ℤ) ∣ ((L / k : ℕ) : ℤ))
+    (ht : t = 1 ∨ t = -1)
+    (hε : ε = 1 ∨ ε = -1)
+    (hres : ((L / p : ℕ) : ℤ) ≡ ε [ZMOD (p : ℤ)])
+    (hsum : (∑ k ∈ Icc 1 n, δ k * ((L / k : ℕ) : ℤ)) = t) :
+    δ p * ε = t := by
+  have hsum_split :
+      ∑ k ∈ Icc 1 n, δ k * ((L / k : ℕ) : ℤ) =
+        δ p * ((L / p : ℕ) : ℤ) +
+          ∑ k ∈ (Icc 1 n).erase p, δ k * ((L / k : ℕ) : ℤ) := by
+    rw [← Finset.add_sum_erase _ _ hp_mem]
+  have hdiv_rest : (p : ℤ) ∣
+      ∑ k ∈ (Icc 1 n).erase p, δ k * ((L / k : ℕ) : ℤ) := by
+    apply Finset.dvd_sum
+    intro k hk
+    have hk_ne : k ≠ p := (Finset.mem_erase.mp hk).1
+    have hk_mem : k ∈ Icc 1 n := (Finset.mem_erase.mp hk).2
+    exact dvd_mul_of_dvd_right (hdiv_other k hk_mem hk_ne) (δ k)
+  have hcong : δ p * ((L / p : ℕ) : ℤ) ≡ t [ZMOD (p : ℤ)] := by
+    rw [Int.modEq_iff_dvd]
+    have hdiff : t - δ p * ((L / p : ℕ) : ℤ) =
+        ∑ k ∈ (Icc 1 n).erase p, δ k * ((L / k : ℕ) : ℤ) := by
+      rw [hsum_split] at hsum
+      linarith
+    rw [hdiff]
+    exact hdiv_rest
+  have hmul : δ p * ((L / p : ℕ) : ℤ) ≡ δ p * ε [ZMOD (p : ℤ)] :=
+    hres.mul_left (δ p)
+  have hsign : δ p * ε ≡ t [ZMOD (p : ℤ)] := hmul.symm.trans hcong
+  have hsum_pm :
+      (∑ k ∈ Icc 1 n, δ k * ((L / k : ℕ) : ℤ)) = 1 ∨
+        (∑ k ∈ Icc 1 n, δ k * ((L / k : ℕ) : ℤ)) = -1 := by
+    rcases ht with ht1 | htm1
+    · exact Or.inl (hsum.trans ht1)
+    · exact Or.inr (hsum.trans htm1)
+  have hδpm : δ p = 1 ∨ δ p = -1 :=
+    (top_band_sq_mod_p hp hp_mem hδ hdiv_other hsum_pm).1
+  have sign_of_modEq : ∀ d e u : ℤ,
+      (d = 1 ∨ d = -1) → (e = 1 ∨ e = -1) → (u = 1 ∨ u = -1) →
+      d * e ≡ u [ZMOD (p : ℤ)] → d * e = u := by
+    intro d e u hd he hu hmod
+    rcases hd with rfl | rfl <;> rcases he with rfl | rfl <;>
+      rcases hu with rfl | rfl
+    all_goals try { rfl }
+    all_goals
+      have hdvd : (p : ℤ) ∣ (2 : ℤ) := by
+        have h := Int.modEq_iff_dvd.mp hmod
+        norm_num at h ⊢
+        exact h
+      have hp_gt1 : (1 : ℤ) < (p : ℤ) := by exact_mod_cast hp.one_lt
+      have hle : (p : ℤ) ≤ 2 := Int.le_of_dvd (by norm_num) hdvd
+      omega
+  exact sign_of_modEq (δ p) ε t hδpm hε ht hsign
+
+
+/-- If both `p` and `2*p` divide a positive integer `L`, exact division gives
+`L/p = 2*(L/(2*p))`.  This isolates the elementary quotient identity used by
+second-band arguments. -/
+theorem quotient_two_mul_of_dvd
+    {L p : ℕ} (hp : 0 < p) (hpd : p ∣ L) (h2pd : 2 * p ∣ L) :
+    L / p = 2 * (L / (2 * p)) := by
+  rcases hpd with ⟨a, ha⟩
+  rcases h2pd with ⟨b, hb⟩
+  have hab : a = 2 * b := by
+    apply Nat.eq_of_mul_eq_mul_left hp
+    calc
+      p * a = L := ha.symm
+      _ = 2 * p * b := hb
+      _ = p * (2 * b) := by ring
+  have hLp : L / p = a := by
+    apply Nat.div_eq_of_eq_mul_right hp
+    exact ha
+  have hL2p : L / (2 * p) = b := by
+    apply Nat.div_eq_of_eq_mul_right
+    · exact Nat.mul_pos (by norm_num) hp
+    · exact hb
+  rw [hLp, hL2p, hab]
+
+
+/-- Specialization of `quotient_two_mul_of_dvd` to the LCM of `1,...,n`.
+The single membership assumption `2*p ∈ Icc 1 n` supplies both divisibilities. -/
+theorem lcm_second_band_quotient_identity
+    {n p : ℕ} (hp : 0 < p) (h2p_mem : 2 * p ∈ Icc 1 n) :
+    (Icc 1 n).lcm id / p =
+      2 * ((Icc 1 n).lcm id / (2 * p)) := by
+  have hp_mem : p ∈ Icc 1 n := by
+    rcases Finset.mem_Icc.mp h2p_mem with ⟨hlo, hhi⟩
+    exact Finset.mem_Icc.mpr (by omega)
+  have hp_dvd : p ∣ (Icc 1 n).lcm id := by
+    simpa using (Finset.dvd_lcm (f := id) hp_mem)
+  have h2p_dvd : 2 * p ∣ (Icc 1 n).lcm id := by
+    simpa using (Finset.dvd_lcm (f := id) h2p_mem)
+  exact quotient_two_mul_of_dvd hp hp_dvd h2p_dvd
+
+/-- Second-band obstruction.  If `p` and `2p` are the only terms that may
+fail to be divisible by `p`, and `L/p = 2*(L/(2p))`, then an exact `±1`
+cleared-denominator sum forces the combined coefficient
+`2*δ p + δ (2*p)` to be nonzero.  This is the purely algebraic part of the
+second-band local test. -/
+theorem second_band_coeff_ne_zero
+    {n L p : ℕ} {δ : ℕ → ℤ}
+    (hp : p.Prime)
+    (hp_mem : p ∈ Icc 1 n)
+    (h2p_mem : 2 * p ∈ Icc 1 n)
+    (hdiv_other : ∀ k ∈ Icc 1 n, k ≠ p → k ≠ 2 * p →
+      (p : ℤ) ∣ ((L / k : ℕ) : ℤ))
+    (hquot : (L / p : ℕ) = 2 * (L / (2 * p) : ℕ))
+    (hsum : (∑ k ∈ Icc 1 n, δ k * ((L / k : ℕ) : ℤ)) = 1 ∨
+            (∑ k ∈ Icc 1 n, δ k * ((L / k : ℕ) : ℤ)) = -1) :
+    2 * δ p + δ (2 * p) ≠ 0 := by
+  classical
+  have hne : p ≠ 2 * p := by
+    nlinarith [hp.one_lt]
+  have h2p_mem_erase : 2 * p ∈ (Icc 1 n).erase p := by
+    have hne' : 2 * p ≠ p := by nlinarith [hp.one_lt]
+    exact Finset.mem_erase.mpr ⟨hne', h2p_mem⟩
+  have hsum_split :
+      (∑ k ∈ Icc 1 n, δ k * ((L / k : ℕ) : ℤ)) =
+        δ p * ((L / p : ℕ) : ℤ) +
+          (δ (2 * p) * ((L / (2 * p) : ℕ) : ℤ) +
+            ∑ k ∈ (Icc 1 n).erase p |>.erase (2 * p),
+              δ k * ((L / k : ℕ) : ℤ)) := by
+    rw [← Finset.add_sum_erase _ _ hp_mem]
+    congr 1
+    rw [← Finset.add_sum_erase _ _ h2p_mem_erase]
+  have hdiv_rest :
+      (p : ℤ) ∣ ∑ k ∈ (Icc 1 n).erase p |>.erase (2 * p),
+        δ k * ((L / k : ℕ) : ℤ) := by
+    apply Finset.dvd_sum
+    intro k hk
+    have hk2 : k ∈ (Icc 1 n).erase p := Finset.mem_erase.mp hk |>.2
+    have hk_ne2 : k ≠ 2 * p := Finset.mem_erase.mp hk |>.1
+    have hk_nep : k ≠ p := (Finset.mem_erase.mp hk2).1
+    have hk_mem : k ∈ Icc 1 n := (Finset.mem_erase.mp hk2).2
+    exact dvd_mul_of_dvd_right (hdiv_other k hk_mem hk_nep hk_ne2) (δ k)
+  intro hzero
+  have hquotZ : ((L / p : ℕ) : ℤ) =
+      2 * ((L / (2 * p) : ℕ) : ℤ) := by
+    exact_mod_cast hquot
+  have hpair_zero :
+      δ p * ((L / p : ℕ) : ℤ) +
+          δ (2 * p) * ((L / (2 * p) : ℕ) : ℤ) = 0 := by
+    have hdelta : δ (2 * p) = -2 * δ p := by linarith
+    rw [hquotZ, hdelta]
+    ring
+  have hdiv_total :
+      (p : ℤ) ∣ (∑ k ∈ Icc 1 n, δ k * ((L / k : ℕ) : ℤ)) := by
+    rw [hsum_split]
+    have hpair_dvd : (p : ℤ) ∣
+        δ p * ((L / p : ℕ) : ℤ) +
+          δ (2 * p) * ((L / (2 * p) : ℕ) : ℤ) := by
+      rw [hpair_zero]
+      exact dvd_zero _
+    have hdiv_combined : (p : ℤ) ∣
+        (δ p * ((L / p : ℕ) : ℤ) +
+          δ (2 * p) * ((L / (2 * p) : ℕ) : ℤ)) +
+          ∑ k ∈ (Icc 1 n).erase p |>.erase (2 * p),
+            δ k * ((L / k : ℕ) : ℤ) :=
+      dvd_add hpair_dvd hdiv_rest
+    simpa [add_assoc] using hdiv_combined
+  rcases hsum with h1 | hm1
+  · have hp_dvd_one : (p : ℤ) ∣ (1 : ℤ) := h1 ▸ hdiv_total
+    have hp_gt1 : (1 : ℤ) < (p : ℤ) := by exact_mod_cast hp.one_lt
+    have hle : (p : ℤ) ≤ 1 := Int.le_of_dvd zero_lt_one hp_dvd_one
+    linarith
+  · have hp_dvd_neg_one : (p : ℤ) ∣ (-1 : ℤ) := hm1 ▸ hdiv_total
+    have hp_dvd_one : (p : ℤ) ∣ (1 : ℤ) := by simpa using dvd_neg.mp hp_dvd_neg_one
+    have hp_gt1 : (1 : ℤ) < (p : ℤ) := by exact_mod_cast hp.one_lt
+    have hle : (p : ℤ) ≤ 1 := Int.le_of_dvd zero_lt_one hp_dvd_one
+    linarith
 
 end Erdos317Part2

@@ -1,20 +1,20 @@
 cff-version: 1.2.0
-title: "LCM-Plateau Sparsity and Quadratic-Reciprocity Obstructions for Erdos-Graham Problem #317 (Part 2)"
+title: "Pointwise Sign Mixing, Short-Interval Bounds, Structural Obstructions, and Lean 4 Verification for Erdos-Graham Problem #317 (Part 2)"
 message: "If you use this preprint, verification scripts, or Lean 4 formalization, please cite it as below."
 type: software
 authors:
   - family-names: Yuan
     given-names: Ao
-date-released: "2026-12-23"
-version: "0.2.0-preprint"
-doi: "10.5281/zenodo.25562241"
+date-released: "2026-12-26"
+version: "0.3.0-preprint"
 license: MIT
 keywords:
   - erdos-problems
   - erdos-317
   - signed-harmonic-sums
   - quadratic-reciprocity
+  - linear-forms
   - lean4
   - number-theory
 repository-code: "https://github.com/AOZHIER/erdos-317-part2"
-abstract: "Partial results on the strict lower bound for signed harmonic sums. Includes a plateau counting proof, local congruences, ten Lean theorems and a finite certificate through 200000."
+abstract: "Unconditional partial results, structural obstructions, and dead-end audits for Erdős–Graham Problem #317 Part 2. Includes LCM-plateau logarithmic sparsity, five-record short-interval and endpoint-drop bounds, corrected CRT bridge factorization, top-band p^2 linear-form closure and rational Robbins height certificates, R_{m,h} spike refutation, multi-kernel HNF lattice collapse audit, exact exclusions through 200000, and 17 original Lean 4.36.0 theorems."
