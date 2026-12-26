@@ -1,4 +1,4 @@
-SCRIPT_COUNT=12
+SCRIPT_COUNT=14
 
 ### verify_erdos317_part2.py
 EXIT=0
@@ -17,7 +17,7 @@ Small witnesses, boundary and random tests OK
 QR empty, global -1, pointwise survivors incl. empty: [10, 11, 12] 966 [10, 11, 12, 13, 14, 15, 23, 24, 27, 28, 32, 33, 34, 35, 36, 47, 48, 53, 54, 55, 56, 57, 58, 83, 84, 85, 86, 87, 88]
 Layer two (n,p) tests, negative symbols: 4976 2351
 Range, covered, plateau count, SHA256: (5, 200000) 199996 18117 aec37b4ac97be7c7ea8cb190e3fdfea1b7f0acf5df8624ceead30a31d792bbd9
-Success in 2.38 seconds
+Success in 1.8 seconds
 
 ### verify_317.py
 EXIT=0
@@ -28,6 +28,20 @@ Record margin 15982170901151/2003287085685000
 Seven-band threshold 1177937/6010200
 Prime-power transfers 304 triples 7207 positions
 PASS_TIER_3 for the stated finite checks only
+
+### verify_e317_mixed.py
+EXIT=0
+symbolic checks and fixtures OK, SymPy 1.14.0
+(1, 3, 7) 1e-8 units: I Q G normalized_Z normalized_q (-4662097, -4662096) (93331647, 93331648) (47046901, 47046995) (48290908, 48291003) (46284652, 46284747)
+(19, 56, 130) 1e-8 units: I Q G normalized_Z normalized_q (-5838221, -5838220) (94128782, 94128783) (46467230, 46467308) (47694472, 47694549) (47661475, 47661552)
+forms 456 plus 392 determinant fixtures, powers/bands [11787, 7665, 591] [9717, 1755, 1902, 207, 389] central 507
+shortest lattice points n=3..46 and all 130 offsets OK [21505, 3468, 4043, 405, 993]
+PASS_TIER_3: finite arithmetic and identities only
+
+### verify_e317_reciprocity.py
+EXIT=0
+{'all_pos_nonempty': 26, 'comparisons': 315280, 'cuts': 2279, 'distinct_pairs': 585, 'empty': 3, 'equal': 562, 'even_missed': 108, 'not_label': 59, 'quartic': 67, 'signs': 1649, 'systems': 494, 'two': 1143}
+PASS_TIER_3 (finite identities and controls only)
 
 ### verify_corrected_mn_crt.py
 EXIT=0

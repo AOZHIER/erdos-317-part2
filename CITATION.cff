@@ -6,8 +6,7 @@ authors:
   - family-names: Yuan
     given-names: Ao
 date-released: "2026-12-26"
-version: "0.3.0-preprint"
-doi: "10.5281/zenodo.25651670"
+version: "0.3.1-preprint"
 license: MIT
 keywords:
   - erdos-problems
@@ -18,4 +17,4 @@ keywords:
   - lean4
   - number-theory
 repository-code: "https://github.com/AOZHIER/erdos-317-part2"
-abstract: "Unconditional partial results, structural obstructions, and dead-end audits for Erdős–Graham Problem #317 Part 2. Includes LCM-plateau logarithmic sparsity, five-record short-interval and endpoint-drop bounds, corrected CRT bridge factorization, top-band p^2 linear-form closure and rational Robbins height certificates, R_{m,h} spike refutation, multi-kernel HNF lattice collapse audit, exact exclusions through 200000, and 17 original Lean 4.36.0 theorems."
+abstract: "Self-contained, fully cited partial results, structural obstructions, and dead-end audits for Erdős–Graham Problem #317 Part 2. Includes LCM-plateau logarithmic sparsity, five-record short-interval and endpoint-drop bounds, corrected CRT bridge factorization, self-contained linear-form determinant and five-band p^2 closure with pure-rational gamma and Robbins height certificates, the uniform 1/4 top-band lattice barrier, Gallai/Heath-Brown reciprocity obstructions, R_{m,h} spike refutation, multi-kernel HNF lattice collapse audit, exact exclusions through 200000, 14 portable exact verification scripts, and 17 original Lean 4.36.0 theorems."

@@ -141,3 +141,11 @@ python -B scripts/verify_317.py
 ~~~
 
 距离原题尚缺单个端点的排除。特别地，第 2 节允许一次急剧下降后很长时间维持同一最小值，第 1 节正好要求取等后如此。不能将二者合并为有限性证明。
+
+## 参考文献
+
+- P. X. Gallagher (1971), *A larger sieve*, Acta Arith. 18 (1971), no. 1, 77–81.
+- X. Shao (2014), *Polynomial values modulo primes on average and sharpness of the larger sieve*, [arXiv:1409.7160](https://arxiv.org/abs/1409.7160).
+- R. Alweiss and S. Luo (2017), *Bounded gaps between primes in short intervals*, [arXiv:1707.05437](https://arxiv.org/abs/1707.05437).
+- R. Li (2026), *Large value estimates for Dirichlet polynomials and trilinear sums over short intervals*, [arXiv:2610.18923](https://arxiv.org/abs/2610.18923)（仅作为第 4 节可选外部输入；第 1–3 节不依赖此预印本）.
+- 外部公开注记 `iis:2612.00600`（[isitsolved.com/journal/2612.00600](https://isitsolved.com/journal/2612.00600/a-density-one-lower-bound-for-signed-sums-of-reciprocals)），第 1 节式 (1) 显式注明对其单素数比较式的素数幂推广。

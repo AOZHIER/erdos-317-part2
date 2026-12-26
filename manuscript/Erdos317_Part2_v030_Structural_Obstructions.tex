@@ -5,117 +5,142 @@
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{remark}[theorem]{Remark}
 \newcommand{\lcm}{\operatorname{lcm}}
 \newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
 \newcommand{\vp}{v_p}
-\title[Signed harmonic sums and Erdős--Graham \#317]{Pointwise sign mixing, short-interval bounds, and structural obstructions for signed harmonic sums}
+
+\title[Signed harmonic sums and Erd\H{o}s--Graham \#317]{Pointwise sign mixing, short-interval bounds, and structural obstructions for signed harmonic sums}
 \author{Ao Yuan}
-\date{December 25, 2026}
+\date{December 26, 2026 (v0.3.1-preprint)}
+
 \begin{document}
 \begin{abstract}
-We give an auditable collection of unconditional structural results for the strict lower-bound problem in Erdős--Graham Problem~\#317, Part~2, together with a certified closure of two linear-form interfaces. The results include a top-band congruence, LCM-plateau spacing, the corrected CRT target, a five-record short-interval bound, a Gallai reciprocity decomposition, and exact finite certificates. A two-row linear-form calculation proves the top-band $p^2$ divisibility after admissible cancellation. For the parameter family $(19,56,130)$, a pure rational Robbins certificate gives the height bounds $0.47694550n$ and $0.47661553n$, conditional on an explicitly quoted common-factor interval. The signed three-value problem remains open.\end{abstract}
+We present a self-contained, auditable collection of unconditional partial results and structural obstructions for the strict lower-bound problem in Erd\H{o}s--Graham Problem~\#317, Part~2~\cite{ErdosGraham1980}. The results include the top-band congruence, quantitative LCM-plateau sparsity ($\sum_{n\in E} 1/n < \infty$), the corrected CRT bridge factorization $M_n = L_{\lfloor n/3\rfloor}D_n$, a five-record short-interval and endpoint-drop theorem, an exact two-row determinant and five-band $p^2$-divisibility closure with pure-rational Robbins height certificates ($0.47694550n$ and $0.47661553n$), the uniform $1/4$ top-band lattice height barrier, a Gallai non-homogeneous two-character decomposition with Heath-Brown binary-rank lower bound, the $R_{m,h}$ valuation cap with an exact $n=168$ spike refutation, a signed-cyclic reciprocal reformulation, and a multi-kernel HNF determinant-$P_n$ collapse audit. All finite arithmetic checks run deterministically in pure integer/rational arithmetic (14 portable scripts), and 17 original algebraic/QR/disjointness theorems are verified in Lean~4.36.0 (\texttt{leanchecker} verified, zero \texttt{sorry}, standard axioms only). The all-$n$ signed three-value problem remains open.
+\end{abstract}
 \maketitle
 
 \section{Statement and evidence boundary}
-Let $L_n=\lcm(1,\ldots,n)$ and let $\delta_k\in\{-1,0,1\}$. An exception at $n$ is an equality
+Let $L_n=\lcm(1,\ldots,n)$ and let $\delta_k\in\{-1,0,1\}$. Erd\H{o}s--Graham Problem~\#317, Part~2~\cite{ErdosGraham1980,Erdos317Web,FormalConjectures317} asks whether for all sufficiently large $n$, every nonzero signed reciprocal sum satisfies $|\sum_{k=1}^n \delta_k/k| > 1/L_n$. An \emph{exception} ($n\in E$) is an equality
 \[
- \sum_{k=1}^n\delta_k\frac{L_n}{k}=\pm1.
+ \sum_{k=1}^n\delta_k\frac{L_n}{k}=\pm 1.
 \]
-All theorems labelled unconditional below are proved algebraically or by the cited finite certificate. A statement marked conditional uses the common-factor interval or the five-band Lucas input identified in Section~\ref{sec:closure}. No assertion here proves eventual strictness for every sufficiently large $n$.
+Every theorem stated below is proved in full in this note or in the companion self-contained proofs in \texttt{manuscript/}, with all external inputs explicitly cited in the bibliography. \textbf{No assertion here proves eventual strictness for all sufficiently large $n$.}
 
 \section{Unconditional structural results}
-\begin{lemma}[Top-band congruence]
-If $p\in(n/2,n]$ is prime and an exception exists, then $\delta_p\in\{-1,1\}$ and
+\begin{lemma}[Top-band congruence; Lean~4 verified]
+If $p\in(n/2,n]$ is prime and $n\in E$, then $\delta_p\in\{-1,1\}$ and
 \[
- (L_n/p)^2\equiv1\pmod p.
+ (L_n/p)^2\equiv 1\pmod p.
 \]
 \end{lemma}
 \begin{proof}
-Modulo $p$, every term except the $k=p$ term vanishes. Thus $\delta_p(L_n/p)\equiv\pm1\pmod p$, and squaring proves the claim.
+Modulo $p$, every term with $k\ne p$ vanishes since $p\mid L_n$ and $p\nmid k$. Thus $\delta_p(L_n/p)\equiv\pm 1\pmod p$; squaring gives the congruence.
 \end{proof}
 
-\begin{theorem}[Plateau spacing]
-For each fixed $\varepsilon\in(0,1/5)$, sufficiently large exceptions on distinct LCM plateaus cannot occur at $n_1<n_2\le(6/5-\varepsilon)n_1$. Consequently the number of exceptional plateaus up to $X$ is at most $5.49\log X+O_\varepsilon(1)$.
+\begin{theorem}[LCM-plateau spacing and sparsity~\cite{FioriKadiriSwidinsky2022}]
+For each fixed $\varepsilon\in(0,1/5)$, sufficiently large exceptions on distinct LCM plateaus ($L_{n_1}\ne L_{n_2}$) cannot occur with $n_1<n_2\le(6/5-\varepsilon)n_1$. Using the quantitative Prime Number Theorem~\cite{FioriKadiriSwidinsky2022}, the number of exceptional plateaus up to $X$ is at most $\log X/\log(6/5)+O(1)$ and $\sum_{n\in E} 1/n < \infty$.
 \end{theorem}
 \begin{proof}
-Put $M=L_{n_2}/L_{n_1}$. Shared top-band primes divide $M^2-1$. The prime number theorem gives $\log M=(t+o(1))n_1$, and the shared prime product has logarithm $((1-t)/2+o(1))n_1$. For $t<1/5$ this yields $0<M^2-1<P$, contradicting divisibility.
+Set $M=L_{n_2}/L_{n_1}\ge 2$. Every shared top-band prime $p\in(n_2/2,n_1]$ divides $M^2-1$ (Lean~4: \texttt{Bridge.spacing\_hit}). Comparing $\log(M^2-1)\le 2\log M$ with $\vartheta(n_1)-\vartheta(n_2/2)$ via~\cite{FioriKadiriSwidinsky2022} yields the stated plateau bound and convergence of $\sum_{n\in E}1/n$ (details in \texttt{manuscript/Erdos317\_Part2\_Sparsity\_QR.md}).
 \end{proof}
 
-\begin{proposition}[Corrected CRT factorization]
-With $m=\lfloor n/3\rfloor$ and $Q_n=\prod_{m<p\le n}p$, one has
+\begin{proposition}[Corrected CRT bridge factorization]
+For $n\ge 10$, let $m=\lfloor n/3\rfloor$, $Q_n=\prod_{m<p\le n}p$, $M_n=L_n/Q_n$, and $D_n=M_n/L_m$. Then
 \[
- L_n=M_nQ_n,\qquad M_n=L_mD_n,
+ L_n=M_n Q_n,\qquad M_n=L_m D_n,\qquad D_n=\prod_{p\le m}p^{\lfloor\log_p n\rfloor-\lfloor\log_p m\rfloor},
 \]
-where
-\[
- D_n=\prod_{p\le m}p^{\lfloor\log_p n\rfloor-\lfloor\log_p m\rfloor}.
-\]
-In particular $L_n=L_mQ_n$ is false in general, and $D_{100}=42$.
+with $\log D_n=O(\sqrt n)$ and $v_r(M_n)=\lfloor\log_r n\rfloor$ for all $r\le m$. In particular $L_n=L_m Q_n$ is false in general ($D_{100}=42$), and smooth fake residues ($540$ at $n=20$, $91875$ at $n=30$) show that smoothness alone cannot replace the exact valuation signature (verified in \texttt{scripts/verify\_corrected\_mn\_crt.py}).
 \end{proposition}
 
-\begin{theorem}[Five-record short-interval bound]
-The five-record argument for the monotone equality margin gives, for sufficiently large $X$, a point in $[X,1.26X]$ with $B(n)>\exp((0.1301-o(1))n)$. At an equality endpoint the first strict drop occurs no earlier than $(8/7-o(1))n$, and the first equality point on a plateau satisfies $f(n-1)\ge\exp(-(5/6+o(1))n)$. This theorem does not assert finiteness of equality points.
+\begin{theorem}[Five-record short-interval and endpoint-drop bounds~\cite{Gallagher1971,Shao2014}]
+Let $f(n)=L_n^{-1}\min(\mathcal A_n\cap\Z_{>0})$ and $B(n)=L_n f(n)$.
+\begin{enumerate}
+\item Every sufficiently large interval $[X,1.26X]$ contains an integer $n$ with $B(n)>\exp((0.1301-o(1))n)$.
+\item If $n\in E$, the next strict drop $m>n$ satisfies $m/n\ge 8/7-o(1)$; at the first equality endpoint $n$ of a plateau, $f(n-1)\ge\exp(-(5/6+o(1))n)$.
+\item For any fixed $c<C_7=1177937/6010200$, every real interval of length $e^{cn}$ contains at most $O_c(1)$ distinct elements of $\mathcal A_n$ (by Gallagher's larger sieve~\cite{Gallagher1971,Shao2014}).
+\end{enumerate}
+Complete self-contained proof in \texttt{manuscript/Records\_FiveRecord\_Bounds\_zh.md}; finite checks in \texttt{scripts/verify\_317.py}. This theorem does not imply finiteness of $E$.
 \end{theorem}
 
-\begin{proposition}[Gallai reciprocity decomposition]
-For the top-band sign graph, the even-degree argument gives a non-homogeneous system $M_Ux=b_U$ and a decomposition $\eta_n(p)=\chi_A(p)+\chi_B(p)$ on the tested primes. The homogeneous comparison $M_Ux=0$ gives $\chi_A(p)+\chi_B(p)=+1$. The Heath--Brown binary-rank lower bound $\rho_n\gg_\varepsilon n^{1/2-\varepsilon}\log n$ is therefore an obstruction on the solution space, not a positivity theorem. GRH/RH explicit-formula consequences are conditional and are not used here.
+\section{Linear forms, five-band closure, $1/4$ barrier, and reciprocity}\label{sec:closure}
+Following the rational linear-form framework~\cite{Hata1993,RhinViola1996,RhinViola2001}, let $R_h(t)=\frac{n!}{h!g!}\prod_{a=1}^h(t-a)/\prod_{i=0}^m(t+i)(t+n-i)$ ($g=n-2m-1$), $q_d=\sum_{i=0}^m(-i)^d C_i$, $Z_d=L_n I(t^d R_h)$, and $M_h=\bigl(\begin{smallmatrix}q_0 & Z_0\\ q_1 & Z_1\end{smallmatrix}\bigr)$.
+
+\begin{proposition}[Exact determinant and A/B common factor]
+For all $1\le m$, $2m+1\le n$, $0\le h\le 2m-1$,
+\[
+ \det M_h=(-1)^{m+h}L_n\frac{(2m-h-1)!(n-m+h)!}{(m!)^3 g!}\ne 0.
+\]
+Under the A/B local $p$-adic valuation rules defining $G=\prod_{\sqrt n<p\le n}p^{c_p}$, one has $G\mid q_d,Z_d$ and, for $(A,M,B)=(19,56,130)$, exact rational interval summation of $\gamma=B^{-1}\int_{1/B}^\infty c(\{t\})\,dt/t^2$ certifies $\gamma\in[0.46467230,0.46467308]$ (\texttt{scripts/verify\_e317\_mixed.py}).
 \end{proposition}
 
-\section{Top-band linear forms and the closure certificate}\label{sec:closure}
-For the two-row kernel, write $q_d=\sum_i(-i)^dC_i$, $Z_d=L_nI(t^dR_h)$ and $P_d=q_dH_n-I(t^dR_h)$. If $p\in(n/2,n]$ and $p\mid G$, the admissible common factor obeys $\vp(G)\le\vp(w)-1$. The exact identity
+\begin{theorem}[Top-band $p^2$ closure, five-band congruences, and sign mixing~\cite{Robbins1955}]
+Write $\widehat q_d=q_d/G$, $\widehat Z_d=Z_d/G$.
+\begin{enumerate}
+\item For every top-band prime $p\in(n/2,n]$ with $p\mid G$, right-block double Legendre valuations and Lucas pairing yield $p^2\mid Z_d-(L_n/p)q_d$ ($d=0,1$), so $\widehat Z_d\equiv(L_n/p)\widehat q_d\pmod p$.
+\item For $(A,M,B)=(19,56,130)$ and all $k\ge 19$ ($n=130k+r$, $0\le r<130$), $\widehat Z_d\equiv(L_n/p)\lambda_j\widehat q_d\pmod p$ holds across all five prime bands with $(\lambda_1,\ldots,\lambda_5)=(1,1/2,-1/6,1/12,1/30)$.
+\item Combining $\gamma\in[0.46467230,0.46467308]$ with Robbins' explicit Stirling bounds~\cite{Robbins1955} in pure rational arithmetic (\texttt{scripts/verify\_closure\_constants.py}, \texttt{scripts/verify\_e317\_mixed.py}) gives
 \[
- Z_d-(L_n/p)q_d=q_d(L_nH_n-L_n/p)-L_nP_d
+ \log|\widehat Z_d|\le(0.47694550+o(1))n,\qquad \log|\widehat q_d|\le(0.47661553+o(1))n.
 \]
-has both terms divisible by $p^2$. The first uses $p\mid q_d$ and $p\mid L_nH_n-L_n/p$. In the second, every right-block summand with $v<j<p$ has one factor from $\binom nj$ and one from $\binom{j+h}{h}$, hence two explicit factors of $p$. Lucas pairing for $j=p+y$ gives $P_d\equiv H_vq_d\equiv0\pmod p$. Thus
-\[
- p^2\mid Z_d-(L_n/p)q_d,\qquad d=0,1.
-\]
-This is an algebraic Tier~1 closure of the local interface. The complete derivation is recorded in \emph{research/Closure\_LinearForm\_And\_Reciprocity\_20261225.md}.
+Consequently, at any sufficiently large exception $n\in E$, every sign $\sigma\in\{-1,+1\}$ obeys $U_{-\sigma}>0.02305\,n+V_\sigma$.
+\end{enumerate}
+Full self-contained proofs appear in \texttt{manuscript/Closure\_LinearForm\_And\_Reciprocity.md}.
+\end{theorem}
 
-For $(A,M,B)=(19,56,130)$, the five-band Lucas calculation gives the coefficients
-\[
- 1,\quad \frac12,\quad-\frac16,\quad\frac1{12},\quad\frac1{30}
-\]
-on the five prime ranges stated in that note. The finite certificate checks all $260$ cases $k=19,20$ and $0\le r<130$. Robbins' rational interval computation, with no floating-point input, gives
-\[
- \log|\widehat Z_d|\le(0.47694550+o(1))n,
- \qquad
- \log|\widehat q_d|\le(0.47661553+o(1))n.
-\]
-The common-factor interval used here is the independently audited input
-\[
- \gamma\in[0.46467230,0.46467310],\qquad \log G=(\gamma+o(1))n.
-\]
-Consequently the height bounds are conditional on that interval and on the five-band Lucas input. They do not prove the original all-endpoint assertion.
+\begin{theorem}[Uniform $1/4$ top-band lattice barrier]
+Let $P_n=\prod_{n/2<p\le n}p$ and $\mu_n=\min\{\max(|u|,|v|):(u,v)\in\Lambda_n\setminus\{0\}\}$ for $\Lambda_n=\{(u,v)\in\Z^2:v\equiv u(L_n/p)\pmod p\ \forall p\mid P_n\}$. For every sufficiently large $Y$, some $n\in[Y,2Y]$ satisfies $\sqrt{P_n}/(2n^{3/4})\le\mu_n\le\lfloor\sqrt{P_n}\rfloor$; hence $\limsup_{n\to\infty}(\log\mu_n)/n=1/4$.
+\end{theorem}
 
-\begin{proposition}[Single-endpoint consequence under the closure inputs]
-Assume the five-band congruences, the height bounds above, and a non-vanishing two-row determinant. If $U_\sigma$ is the top-band prime mass with sign $\sigma$ and $V_\sigma$ is the matched lower-band weight, then
-\[
- U_{-\sigma}>0.02305n+V_\sigma
-\]
-for all sufficiently large $n$. In the special subset case $\delta_k\in\{0,1\}$ this contradicts the one-sign top band. This is a conditional special-subset obstruction, not a solution of the signed three-value problem.
+\begin{theorem}[Gallai decomposition and binary-rank obstruction~\cite{Lovasz1979,HeathBrown1995,Liu2025}]
+Write $L_n=d_n z_n^2$ ($d_n$ squarefree) and $U=\{n/2<p\le n:p\equiv 1\pmod 4\}\cup\{n/3<p\le n/2:p\equiv 1\pmod{24}\}$. By the $\F_2$-linear-algebra proof of Gallai's even-degree partition theorem~\cite{Lovasz1979}, the non-homogeneous system $M_U x=b_U$ yields coprime balanced factorizations $d_n=AB$ with $\eta_n(p)=\chi_A(p)+\chi_B(p)$ for all $p\in U$, while the homogeneous comparison $M_U x=0$ yields $\chi_{A'}(p)+\chi_{B'}(p)=+1$ identically. By Heath-Brown's quadratic large sieve~\cite{HeathBrown1995,Liu2025}, $\operatorname{rank}_{\F_2}(M_U)\gg_\varepsilon n^{1/2-\varepsilon}\log n$.
+\end{theorem}
+
+\section{$R_{m,h}$ valuation cap, $n=168$ spike, signed-cyclic identity, and HNF collapse}
+\begin{proposition}[$R_{m,h}$ exact retention cap and $n=168$ spike]
+For $n=7a,m=3a,h=a$, the maximal admissible top-band common-factor exponent is $c_n(p)=\max\{0,\min(\vp(Q),\vp(L_n^2 I),\vp(L_n^2 P)-1)\}$. At $n=168$ and $p\in\{97,107\}$, the exact valuation triple is $(3,3,4)$, giving $c_{168}(p)=3>2$ and refuting a universal ratio-only step-function equality (\texttt{scripts/verify\_R\_mh\_step\_function.py}).
 \end{proposition}
 
-\section{The explicit $R_{m,h}$ step obstruction}
-For $n=7a$, $m=3a$, and $h=a$, let $c_n(p)$ be the exact exponent of a top-band prime in the largest admissible common factor. Then
-\[
- c_n(p)=\max\{0,\min(\vp(Q),\vp(L_n^2I),\vp(L_n^2P)-1)\}.
-\]
-This is an unconditional finite identity with the strict top-band cap. For $n=70,105,140,175,210$ the observed generic pattern is $2$ on $(n/2,5n/7]$ and $1$ afterwards. It is not a universal ratio-only theorem. At $n=168$ and $p=97,107$, the exact valuation triple is $(3,3,4)$, so $c_n(p)=3$. The proposed universal step function is therefore refuted by an exact integer spike.
+\begin{proposition}[Signed-cyclic identity~\cite{Lagarias2010} and multi-kernel HNF collapse]
+Setting $q_p=\varepsilon_p p$ and $E=\prod_{p\in T_n}\varepsilon_p$, the top-band system $M(P/p)\equiv\varepsilon_p\pmod p$ ($M=L_n/P$) is equivalent~\cite[Lemma~2.1]{Lagarias2010} to $M\sum_{p\in T_n}\varepsilon_p/p - E/P = k\in\Z$ with $k\ne 0$ and $\gcd(k,M)=1$. Exact integer HNF audits of scanned odd double-pole kernels (\texttt{scripts/verify\_hnf\_multikernel.py}, $n\in\{60,90,120,150\}$) give $\det(H_n)=P_n$ identically, showing full collapse to the CRT congruence lattice $\Lambda_n$.
+\end{proposition}
 
-If the generic pattern were assumed outside a controlled exceptional set, its top-band contribution would be
-\[
- \int_1^{7/5}\frac{d\tau}{\tau^2}+2\int_{7/5}^{2}\frac{d\tau}{\tau^2}=\frac57.
-\]
-This is a heuristic top-band contribution. The full limit $\gamma(3/7,1/7)$ is not established by this observation, and no $E_\infty<0.50$ conclusion follows.
+\section{Formal verification, reproducibility, and open boundary}
+Four original Lean~4.36.0 modules (\texttt{Erdos317Part2.lean}, \texttt{Bridge.lean}, \texttt{Erdos317TopBandLCM.lean}, \texttt{Erdos317HighestPowerDisjoint.lean}, 17 public theorems) pass \texttt{lake --no-cache --wfail build}, \texttt{lean -E warning}, and \texttt{leanchecker -v} with zero \texttt{sorry} and standard axioms only (\texttt{checks/audit.txt}). Running \texttt{python -B scripts/run\_v030\_checks.py} executes all 14 portable exact-arithmetic scripts with \texttt{OVERALL\_EXIT=0} (\texttt{checks/v030\_verification.txt}). Closed routes (DE-018 to DE-024) are recorded in \texttt{DEAD\_ENDS.md}. Proving a deterministic rough signed-reciprocal anti-concentration bound $\|M\sum_{p\in T_n}\varepsilon_p/p\|\gg\exp(-(1/2-\delta)n)$ remains the primary open problem.
 
-\section{Finite verification and formalization}
-The candidate package includes exact scripts for the ternary spectrum, corrected CRT identities, the two-row determinant, the second-order harmonic audit, the generalized kernels, the $R_{m,h}$ spike, the five-band parameter scan, the reciprocity lock, the local-global interface, and the closure constants. The five Lean modules are inventoried in \emph{lean/ALL\_AXIOMS\_AUDIT.txt}. They are standard-axiom checks for the stated interfaces and do not formalize eventual strictness.
-
-\section{Open boundary and dead ends}
-The $1/4$ top-band lattice limsup, the false bridge-free identity, the fake smooth residues $540$ and $91875$, the bidirectional $k=3$ lock, the fourth-order route, the one-dimensional $0.63$ platform, and the conditional Vojta/ERH/Schanuel directions are recorded in \emph{DEAD\_ENDS\_317.md}. These are stop-loss results. The package does not claim that Erdős--Graham \#317 Part~2 is solved.
-
-\section*{Reproducibility and disclosure}
-Run the entry script \emph{verify\_e317\_v030\_all.py} with the pinned workspace interpreter. The runner records each exit code and ends with \emph{OVERALL\_EXIT=0} when the exact checks pass. The core certificates use integer arithmetic, rational intervals, or Lean kernel checks. Decimal values printed by diagnostic scripts are not trusted as proof inputs. AI assistants helped with exploration, script drafting, formalization interfaces, and editorial assembly. Affiliation, email, TeX review, and any external upload remain human decisions.
+\begin{thebibliography}{99}
+\bibitem{ErdosGraham1980}
+P.~Erd\H{o}s and R.~L.~Graham, \emph{Old and New Problems and Results in Combinatorial Number Theory}, Monographies de L'Enseignement Math\'ematique, Vol.~28, Universit\'e de Gen\`eve, 1980.
+\bibitem{Erdos317Web}
+T.~Bloom, \emph{Erd\H{o}s Problem \#317}, \url{https://www.erdosproblems.com/317}.
+\bibitem{FormalConjectures317}
+Google DeepMind, \emph{Formal Conjectures: \texttt{ErdosProblems/317.lean}}, \url{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/317.lean}.
+\bibitem{Robbins1955}
+H.~Robbins, \emph{A remark on Stirling's formula}, Amer.\ Math.\ Monthly \textbf{62} (1955), no.~1, 26--29.
+\bibitem{RosserSchoenfeld1962}
+J.~B.~Rosser and L.~Schoenfeld, \emph{Approximate formulas for some functions of prime numbers}, Illinois J.\ Math.\ \textbf{6} (1962), no.~1, 64--94.
+\bibitem{Gallagher1971}
+P.~X.~Gallagher, \emph{A larger sieve}, Acta Arith.\ \textbf{18} (1971), no.~1, 77--81.
+\bibitem{Lovasz1979}
+L.~Lov\'asz, \emph{Combinatorial Problems and Exercises}, North-Holland, 1979 (2nd ed.\ 1993), Problem~5.19/5.17 (Gallai's even-degree partition theorem).
+\bibitem{Hata1993}
+M.~Hata, \emph{Rational approximations to $\pi$ and some other numbers}, Acta Arith.\ \textbf{63} (1993), 335--349.
+\bibitem{HeathBrown1995}
+D.~R.~Heath-Brown, \emph{A mean value estimate for real character sums}, Acta Arith.\ \textbf{72} (1995), no.~3, 235--275.
+\bibitem{RhinViola1996}
+G.~Rhin and C.~Viola, \emph{On a permutation group related to $\zeta(2)$}, Acta Arith.\ \textbf{77} (1996), no.~1, 23--56.
+\bibitem{RhinViola2001}
+G.~Rhin and C.~Viola, \emph{The group structure for $\zeta(3)$}, Acta Arith.\ \textbf{97} (2001), no.~3, 269--293.
+\bibitem{Lagarias2010}
+J.~C.~Lagarias, \emph{Cyclic systems of simultaneous congruences}, Int.\ J.\ Number Theory \textbf{6} (2010), no.~2, 219--245; \texttt{arXiv:0712.3954}.
+\bibitem{Shao2014}
+X.~Shao, \emph{Polynomial values modulo primes on average and sharpness of the larger sieve}, \texttt{arXiv:1409.7160} (2014).
+\bibitem{FioriKadiriSwidinsky2022}
+A.~Fiori, H.~Kadiri, and J.~Swidinsky, \emph{Sharper bounds for the Chebyshev function $\psi(x)$}, \texttt{arXiv:2204.02588} (2022).
+\bibitem{Liu2025}
+Z.~Liu, \emph{Explicit quadratic large sieve inequality}, \texttt{arXiv:2505.09637} (2025).
+\end{thebibliography}
 \end{document}

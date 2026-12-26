@@ -1,7 +1,8 @@
-"""Portable end-to-end verification runner for Erdős #317 Part 2 (v0.3.0-preprint).
+"""Portable end-to-end verification runner for Erdős #317 Part 2 (v0.3.1-preprint).
 
-Runs all v0.2.0 and v0.3.0 exact arithmetic verification scripts using the
-current Python interpreter, with zero workspace-specific paths.
+Runs all 14 v0.2.0 and v0.3.x exact arithmetic verification scripts using the
+current Python interpreter, with zero workspace-specific paths and zero
+floating-point proof inputs.
 """
 from __future__ import annotations
 
@@ -18,6 +19,8 @@ CHECKS: list[tuple[str, list[str], bool]] = [
     ("replay.py", [], False),
     ("check.py", [], True),
     ("verify_317.py", [], True),
+    ("verify_e317_mixed.py", [], True),
+    ("verify_e317_reciprocity.py", [], True),
     ("verify_corrected_mn_crt.py", [], False),
     ("verify_closure_constants.py", [], False),
     ("verify_closure_main_theorems.py", [], False),
