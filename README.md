@@ -2,7 +2,7 @@
 
 **Ao Yuan (袁奥)** · v0.3.0-preprint · 26 December 2026 · [MIT](LICENSE)
 
-[v0.3.0 English PDF](manuscript/Erdos317_Part2_v030_Structural_Obstructions.pdf) · [v0.3.0 中文总览](manuscript/Erdos317_Part2_v030_zh.md) · [v0.2.0 中文学习讲义 PDF](manuscript/Part2.pdf) · [Audit & Evidence Tiers](AUDIT.md) · [Dead-End Ledger](DEAD_ENDS.md) · [Provenance](SOURCES.md) · [交接与时间轴 / Timeline](HANDOFF.md) · [Zenodo Concept DOI 10.5281/zenodo.25419344](https://doi.org/10.5281/zenodo.25419344)
+[v0.3.0 English PDF](manuscript/Erdos317_Part2_v030_Structural_Obstructions.pdf) · [v0.3.0 中文总览](manuscript/Erdos317_Part2_v030_zh.md) · [v0.2.0 中文学习讲义 PDF](manuscript/Part2.pdf) · [Audit & Evidence Tiers](AUDIT.md) · [Dead-End Ledger](DEAD_ENDS.md) · [Provenance](SOURCES.md) · [交接与时间轴 / Timeline](HANDOFF.md) · [Version DOI 10.5281/zenodo.25651670](https://doi.org/10.5281/zenodo.25651670) · [Zenodo Concept DOI 10.5281/zenodo.25419344](https://doi.org/10.5281/zenodo.25419344) · [Timestamp Receipt](checks/v0.3.0_zenodo_timestamp_receipt.txt)
 
 **Honest scope & partial results.** [Erdős–Graham Problem #317](https://www.erdosproblems.com/317) asks in its [second part](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/317.lean) whether, for all sufficiently large $n$, every nonzero signed reciprocal sum satisfies
 
@@ -62,7 +62,7 @@ Or run the self-contained cached rebuild script `python -B lean/rebuild.py <path
 
 ## Release History & Zenodo Timestamps
 
-- **v0.3.0-preprint** (2026-12-26): Five-record short-interval bounds, corrected CRT bridge $M_n=L_{\lfloor n/3\rfloor}D_n$, top-band $p^2$ closure & pure-rational $(19,56,130)$ certificate, $R_{m,h}$ $n=168$ spike refutation, multi-kernel HNF determinant-$P_n$ audit, 17 original Lean 4.36.0 theorems, and portable 12-script verification suite. *(Zenodo DOI pending release archival; see [HANDOFF.md](HANDOFF.md) once minted.)*
+- **v0.3.0-preprint** (2026-12-26, [GitHub](https://github.com/AOZHIER/erdos-317-part2/releases/tag/v0.3.0-preprint)): Zenodo DOI [`10.5281/zenodo.25651670`](https://doi.org/10.5281/zenodo.25651670) (`2026-12-26T08:34:53Z`, [receipt](checks/v0.3.0_zenodo_timestamp_receipt.txt)). Five-record short-interval bounds, corrected CRT bridge $M_n=L_{\lfloor n/3\rfloor}D_n$, top-band $p^2$ closure & pure-rational $(19,56,130)$ certificate, $R_{m,h}$ $n=168$ spike refutation, multi-kernel HNF determinant-$P_n$ audit, 17 original Lean 4.36.0 theorems, and portable 12-script verification suite.
 - **v0.2.0-preprint** (2026-12-23, [GitHub](https://github.com/AOZHIER/erdos-317-part2/releases/tag/v0.2.0-preprint)): Zenodo DOI [`10.5281/zenodo.25562241`](https://doi.org/10.5281/zenodo.25562241) (2026-12-23T10:42:17Z).
 - **v0.1.0-preprint** (2026-12-19, [GitHub](https://github.com/AOZHIER/erdos-317-part2/releases/tag/v0.1.0-preprint)): Zenodo DOI [`10.5281/zenodo.25419345`](https://doi.org/10.5281/zenodo.25419345) (2026-12-19T14:02:26Z).
 
